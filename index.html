@@ -6,307 +6,358 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: https://images.unsplash.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>OWEN SHOES – Premium Footwear Store | Step Into Your Style</title>
-  <meta name="description" content="Toko sepatu online modern dan premium untuk sneakers, running shoes, casual shoes, slip-on, dan formal shoes. Garansi original dan pesan mudah via WhatsApp.">
+  <meta name="description" content="Toko sepatu online premium pria & wanita. Sneakers, running, casual, slip-on, formal. Garansi original. Pesan via WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-brand-black text-gray-100 font-sans antialiased min-h-screen flex flex-col selection-orange pb-16 md:pb-0">
+<body class="bg-brand-black text-gray-100 font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- TOP RUNNING MARQUEE TICKER (Ultra Modern Announcement) -->
-  <div class="bg-black border-b border-gray-800 text-xs py-2 overflow-hidden select-none">
-    <div class="marquee-track flex items-center space-x-8 whitespace-nowrap text-gray-300 font-semibold tracking-wider uppercase">
-      <span>⚡ PROMO SPESIAL: GRATIS ONGKIR SE-JABODETABEK</span>
-      <span class="text-brand-orange">•</span>
-      <span>👟 GARANSI TUKAR UKURAN 7 HARI KERJA</span>
-      <span class="text-brand-orange">•</span>
-      <span>🔒 100% ORIGINAL &amp; BERKUALITAS PREMIUM</span>
-      <span class="text-brand-orange">•</span>
-      <span>💬 KONSULTASI UKURAN SEPATU GRATIS VIA WHATSAPP</span>
-      <span class="text-brand-orange">•</span>
-      <span>🔥 GUNAKAN KODE VOUCHER: <strong class="text-brand-orange">OWEN10</strong> UNTUK DISKON 10%</span>
-      <span class="text-brand-orange">•</span>
-      <span>⚡ PROMO SPESIAL: GRATIS ONGKIR SE-JABODETABEK</span>
-      <span class="text-brand-orange">•</span>
-      <span>👟 GARANSI TUKAR UKURAN 7 HARI KERJA</span>
-      <span class="text-brand-orange">•</span>
-      <span>🔒 100% ORIGINAL &amp; BERKUALITAS PREMIUM</span>
-      <span class="text-brand-orange">•</span>
-      <span>💬 KONSULTASI UKURAN SEPATU GRATIS VIA WHATSAPP</span>
-      <span class="text-brand-orange">•</span>
-      <span>🔥 GUNAKAN KODE VOUCHER: <strong class="text-brand-orange">OWEN10</strong> UNTUK DISKON 10%</span>
+  <!-- ═══════════════════════════════════════════════════════
+       MARQUEE TICKER
+  ═══════════════════════════════════════════════════════ -->
+  <div class="marquee-wrapper py-2 select-none text-xs font-semibold tracking-widest uppercase">
+    <div class="marquee-track items-center text-gray-400">
+      <span>⚡ GRATIS ONGKIR SE-JABODETABEK</span>
+      <span class="text-brand-orange mx-4">•</span>
+      <span>👟 GARANSI TUKAR UKURAN 7 HARI</span>
+      <span class="text-brand-orange mx-4">•</span>
+      <span>🔒 100% PRODUK ORIGINAL BERGARANSI</span>
+      <span class="text-brand-orange mx-4">•</span>
+      <span>💬 KONSULTASI GRATIS VIA WHATSAPP</span>
+      <span class="text-brand-orange mx-4">•</span>
+      <span>🔥 VOUCHER <strong class="text-brand-orange">OWEN10</strong> → DISKON 10%</span>
+      <span class="text-brand-orange mx-4">•</span>
+      <!-- duplicate for seamless loop -->
+      <span>⚡ GRATIS ONGKIR SE-JABODETABEK</span>
+      <span class="text-brand-orange mx-4">•</span>
+      <span>👟 GARANSI TUKAR UKURAN 7 HARI</span>
+      <span class="text-brand-orange mx-4">•</span>
+      <span>🔒 100% PRODUK ORIGINAL BERGARANSI</span>
+      <span class="text-brand-orange mx-4">•</span>
+      <span>💬 KONSULTASI GRATIS VIA WHATSAPP</span>
+      <span class="text-brand-orange mx-4">•</span>
+      <span>🔥 VOUCHER <strong class="text-brand-orange">OWEN10</strong> → DISKON 10%</span>
     </div>
   </div>
 
-  <!-- NAVIGATION BAR (Glassmorphism & Fixed Blur) -->
-  <header class="sticky top-0 z-40 bg-brand-dark bg-opacity-90 backdrop-blur-md border-b border-gray-800 shadow-xl">
+  <!-- ═══════════════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════════════ -->
+  <header id="main-nav" class="navbar glass border-b border-gray-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+      <div class="flex items-center justify-between nav-inner">
+
         <!-- Logo -->
         <a href="#home" class="flex items-center space-x-3 group focus:outline-none">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-orange to-red-600 flex items-center justify-center font-black text-white text-xl tracking-tighter shadow-orange group-hover:scale-105 transition-transform">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-orange to-red-700 flex items-center justify-center font-black text-white text-lg tracking-tighter shadow-orange group-hover:scale-105 transition-transform">
             OS
           </div>
-          <div class="flex flex-col">
-            <span class="text-xl sm:text-2xl font-black tracking-wider text-white">
-              OWEN<span class="text-brand-orange">SHOES</span>
-            </span>
-            <span class="text-xxs tracking-widest text-gray-400 uppercase -mt-1 font-semibold">Premium Footwear Store</span>
+          <div class="flex flex-col leading-none">
+            <span class="text-xl font-black tracking-wider text-white">OWEN<span class="text-brand-orange">SHOES</span></span>
+            <span class="text-xxs tracking-widest text-gray-500 uppercase font-semibold">Premium Footwear Store</span>
           </div>
         </a>
 
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
-          <a href="#home" class="nav-link hover:text-brand-orange transition-colors">Home</a>
-          <a href="#katalog" class="nav-link hover:text-brand-orange transition-colors">Katalog</a>
-          <a href="#kategori" class="nav-link hover:text-brand-orange transition-colors">Kategori</a>
-          <a href="#panduan-ukuran" id="nav-size-guide-btn" class="nav-link hover:text-brand-orange transition-colors cursor-pointer">Panduan Ukuran</a>
-          <a href="#tentang" class="nav-link hover:text-brand-orange transition-colors">Tentang Kami</a>
-          <a href="#testimoni" class="nav-link hover:text-brand-orange transition-colors">Testimoni</a>
-          <a href="#kontak" class="nav-link hover:text-brand-orange transition-colors">Kontak</a>
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-6">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#katalog" class="nav-link">Katalog</a>
+          <a href="#kategori" class="nav-link">Kategori</a>
+          <button id="nav-size-guide-btn" type="button" class="nav-link cursor-pointer bg-transparent border-0 p-0 text-gray-400 hover:text-white font-semibold text-sm">Panduan Ukuran</button>
+          <a href="#tentang" class="nav-link">Tentang Kami</a>
+          <a href="#testimoni" class="nav-link">Testimoni</a>
+          <a href="#kontak" class="nav-link">Kontak</a>
         </nav>
 
-        <!-- Right Action Icons -->
-        <div class="flex items-center space-x-3">
-          <!-- Wishlist Toggle Button -->
-          <button id="open-wishlist-btn" type="button" class="relative p-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 transition-colors focus:outline-none" title="Daftar Disukai (Wishlist)">
+        <!-- Right Icons -->
+        <div class="flex items-center space-x-2">
+          <!-- Wishlist -->
+          <button id="open-wishlist-btn" type="button"
+            class="relative p-2.5 rounded-xl glass-sm hover:border-red-500 text-gray-300 transition-all focus:outline-none"
+            title="Daftar Disukai">
             <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
-            <span id="wishlist-counter-badge" class="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center shadow">0</span>
+            <span id="wishlist-counter-badge" class="absolute -top-1 -right-1 bg-red-600 text-white text-xxs font-black rounded-full h-4 w-4 flex items-center justify-center">0</span>
           </button>
 
-          <!-- Cart Button with Counter -->
-          <button id="open-cart-btn" type="button" class="relative p-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 transition-colors focus:outline-none" title="Keranjang Belanja">
-            <svg class="w-5 h-5 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          <!-- Cart -->
+          <button id="open-cart-btn" type="button"
+            class="relative p-2.5 rounded-xl glass-sm hover:border-brand-orange text-gray-300 transition-all focus:outline-none"
+            title="Keranjang Belanja">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
             </svg>
-            <span id="cart-counter-badge" class="absolute -top-1.5 -right-1.5 bg-brand-orange text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center shadow">0</span>
+            <span id="cart-counter-badge" class="absolute -top-1 -right-1 bg-brand-orange text-white text-xxs font-black rounded-full h-4 w-4 flex items-center justify-center">0</span>
           </button>
 
-          <!-- Mobile Hamburger Menu Button -->
-          <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 focus:outline-none" aria-label="Toggle Navigation">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          <!-- Hamburger -->
+          <button id="mobile-menu-btn" type="button"
+            class="md:hidden p-2.5 rounded-xl glass-sm text-gray-300 focus:outline-none"
+            aria-label="Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Dropdown Nav -->
-      <div id="mobile-nav" class="hidden md:hidden py-4 border-t border-gray-800 space-y-2">
-        <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-800 hover:text-brand-orange transition-colors">Home</a>
-        <a href="#katalog" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-800 hover:text-brand-orange transition-colors">Katalog Sepatu</a>
-        <a href="#kategori" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-800 hover:text-brand-orange transition-colors">Kategori</a>
-        <button id="mobile-size-guide-btn" type="button" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-800 hover:text-brand-orange transition-colors">Panduan Ukuran Kaki</button>
-        <a href="#tentang" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-800 hover:text-brand-orange transition-colors">Tentang Kami</a>
-        <a href="#testimoni" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-800 hover:text-brand-orange transition-colors">Testimoni</a>
-        <a href="#kontak" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-800 hover:text-brand-orange transition-colors">Kontak</a>
+      <!-- Mobile Dropdown -->
+      <div id="mobile-nav" class="hidden md:hidden border-t border-gray-800 py-3 space-y-1">
+        <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-brand-orange transition-colors">Home</a>
+        <a href="#katalog" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-brand-orange transition-colors">Katalog Sepatu</a>
+        <a href="#kategori" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-brand-orange transition-colors">Kategori</a>
+        <button id="mobile-size-guide-btn" type="button" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-brand-orange transition-colors">Panduan Ukuran</button>
+        <a href="#tentang" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-brand-orange transition-colors">Tentang Kami</a>
+        <a href="#testimoni" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-brand-orange transition-colors">Testimoni</a>
+        <a href="#kontak" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-brand-orange transition-colors">Kontak</a>
       </div>
     </div>
   </header>
 
   <main class="flex-grow">
-    <!-- HERO SECTION (Ultra High Impact Modern Asymmetric) -->
-    <section id="home" class="relative overflow-hidden bg-brand-dark py-16 md:py-24 border-b border-gray-800">
-      <!-- Ambient Glow Behind Hero -->
-      <div class="absolute -top-32 left-1/2 transform -translate-x-1/2 w-96 h-96 bg-brand-orange opacity-20 filter blur-3xl pointer-events-none rounded-full"></div>
-      
+
+    <!-- ═══════════════════════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════════════════════ -->
+    <section id="home" class="hero-section relative py-16 md:py-24">
+      <div class="dot-pattern"></div>
+      <div class="hero-ambient-top"></div>
+      <div class="hero-ambient-right"></div>
+
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
           <!-- Hero Text -->
-          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gray-800/90 border border-gray-700/80 text-xs font-bold text-brand-orange tracking-wide uppercase shadow-sm">
-              <span class="w-2.5 h-2.5 rounded-full bg-brand-orange animate-ping"></span>
+          <div class="lg:col-span-6 xl:col-span-7 text-center lg:text-left space-y-6">
+            <!-- Label -->
+            <div class="reveal inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full glass border border-gray-700 text-xs font-bold text-brand-orange tracking-wider uppercase">
+              <span class="w-2 h-2 rounded-full bg-brand-orange soft-ping"></span>
               <span>Koleksi Eksklusif • Musim 2026</span>
             </div>
-            
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
-              STEP INTO <span class="text-brand-orange underline-accent">YOUR STYLE</span>
+
+            <!-- Headline -->
+            <h1 class="reveal reveal-delay-1 text-4xl sm:text-5xl xl:text-7xl font-black tracking-tighter text-white leading-none">
+              STEP INTO<br>
+              <span class="gradient-text underline-accent">YOUR STYLE</span>
             </h1>
-            
-            <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-              Revolusi kenyamanan dan estetika alas kaki pria &amp; wanita. Diproduksi dengan presisi sol bantalan udara busa ganda, kulit pilihan, dan siluet trendi untuk menunjang rasa percaya diri tanpa kompromi.
+
+            <!-- Sub-copy -->
+            <p class="reveal reveal-delay-2 text-base sm:text-lg text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Revolusi kenyamanan &amp; estetika alas kaki pria &amp; wanita. Sol bantalan udara busa ganda, kulit pilihan, siluet trendi — tanpa kompromi.
             </p>
 
-            <!-- Action Buttons -->
-            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <a href="#katalog" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-orange to-red-600 text-white font-extrabold text-center tracking-wide shadow-orange hover:shadow-orange-lg transition-all transform hover:-translate-y-1 focus:outline-none flex items-center justify-center space-x-2">
-                <span>Belanja Sekarang</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            <!-- CTA Buttons -->
+            <div class="reveal reveal-delay-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <a href="#katalog" class="btn-primary w-full sm:w-auto">
+                Belanja Sekarang
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
               </a>
-              
-              <button id="hero-size-guide-btn" type="button" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gray-800/90 hover:bg-gray-700 text-gray-200 font-bold text-center border border-gray-700 transition-all flex items-center justify-center space-x-2 focus:outline-none">
-                <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                <span>Panduan Ukuran Kaki</span>
+              <button id="hero-size-guide-btn" type="button" class="btn-ghost w-full sm:w-auto">
+                <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+                Panduan Ukuran Kaki
               </button>
             </div>
 
-            <!-- Value Highlights Metrics -->
-            <div class="pt-8 grid grid-cols-3 gap-4 border-t border-gray-800/80 text-left">
-              <div class="p-3 rounded-2xl bg-gray-800/40 border border-gray-800">
-                <p class="text-xl sm:text-2xl font-black text-white">100%</p>
-                <p class="text-xxs sm:text-xs text-gray-400 font-medium">Garansi Original</p>
+            <!-- Value Metrics -->
+            <div class="reveal reveal-delay-4 grid grid-cols-3 gap-3 pt-4 border-t border-gray-800">
+              <div class="p-3 rounded-2xl glass text-center">
+                <p class="text-xl sm:text-2xl font-black text-white counter-num" data-target="100">0</p>
+                <p class="text-xxs sm:text-xs text-gray-500 font-medium mt-0.5">% Original</p>
               </div>
-              <div class="p-3 rounded-2xl bg-gray-800/40 border border-gray-800">
+              <div class="p-3 rounded-2xl glass text-center">
                 <p class="text-xl sm:text-2xl font-black text-white">7 Hari</p>
-                <p class="text-xxs sm:text-xs text-gray-400 font-medium">Tukar Ukuran</p>
+                <p class="text-xxs sm:text-xs text-gray-500 font-medium mt-0.5">Tukar Ukuran</p>
               </div>
-              <div class="p-3 rounded-2xl bg-gray-800/40 border border-gray-800">
+              <div class="p-3 rounded-2xl glass text-center">
                 <p class="text-xl sm:text-2xl font-black text-white">4.9/5</p>
-                <p class="text-xxs sm:text-xs text-gray-400 font-medium">Ulasan Pembeli</p>
+                <p class="text-xxs sm:text-xs text-gray-500 font-medium mt-0.5">Rating Pembeli</p>
               </div>
             </div>
           </div>
 
-          <!-- Hero Image Interactive Card -->
-          <div class="lg:col-span-5 relative">
-            <div class="relative mx-auto max-w-md lg:max-w-none">
-              <!-- Glow halo -->
-              <div class="absolute -inset-2 rounded-3xl bg-gradient-to-r from-brand-orange to-yellow-500 opacity-30 blur-2xl"></div>
-              
-              <div class="relative bg-gray-900/90 rounded-3xl overflow-hidden border border-gray-700/80 shadow-2xl glass-panel group">
-                <!-- Floating Realtime Tag -->
-                <div class="absolute top-4 left-4 z-10">
-                  <span class="px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-brand-orange text-white shadow-lg flex items-center space-x-1.5">
-                    <span>🔥 TOP TRENDING 2026</span>
-                  </span>
-                </div>
-
-                <!-- Main Featured Shoe Image -->
-                <div class="relative overflow-hidden bg-gradient-to-b from-gray-800 to-gray-900">
-                  <img id="hero-featured-image" src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1200&q=85" alt="Owen Shoes Hero Showcase" class="w-full h-80 sm:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-500" loading="eager">
-                </div>
-
-                <!-- Shoe Meta & Quick Interactive Switcher -->
-                <div class="p-6 bg-gray-950/90 border-t border-gray-800 space-y-4">
-                  <div class="flex items-center justify-between">
-                    <div>
-                      <span id="hero-badge-tag" class="text-xxs font-black text-brand-orange uppercase tracking-wider">Seri Unggulan Lari</span>
-                      <h2 id="hero-shoe-title" class="text-lg sm:text-xl font-bold text-white">Air Velocity Runner Pro</h2>
-                      <p id="hero-shoe-desc" class="text-xs text-gray-400">Bantalan responsif Air Foam busa ganda</p>
-                    </div>
-                    <div class="text-right">
-                      <span id="hero-original-price" class="text-xs text-gray-500 line-through">Rp 1.499.000</span>
-                      <p id="hero-discount-price" class="text-lg sm:text-xl font-black text-brand-orange">Rp 1.199.000</p>
-                    </div>
+          <!-- Hero Card -->
+          <div class="lg:col-span-6 xl:col-span-5 reveal reveal-delay-2">
+            <div class="relative mx-auto max-w-sm lg:max-w-none">
+              <!-- Rotating glow ring -->
+              <div class="relative">
+                <div class="hero-card-glow rounded-3xl"></div>
+                <div class="relative bg-gray-900 rounded-3xl overflow-hidden border border-gray-800 shadow-2xl group">
+                  <!-- Trending badge -->
+                  <div class="absolute top-4 left-4 z-10">
+                    <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xxs font-black uppercase tracking-wider bg-brand-orange text-white shadow-orange">
+                      <span class="w-1.5 h-1.5 rounded-full bg-white soft-ping"></span>
+                      <span>🔥 TOP TRENDING 2026</span>
+                    </span>
                   </div>
 
-                  <!-- Quick Model Switcher Thumbnails -->
-                  <div class="pt-2 border-t border-gray-800 flex items-center justify-between">
-                    <span class="text-xxs font-semibold text-gray-400 uppercase tracking-wider">Pilih Model Populer:</span>
-                    <div class="flex items-center space-x-2">
-                      <button type="button" class="hero-switcher-btn w-10 h-10 rounded-xl overflow-hidden border-2 border-brand-orange focus:outline-none transition-all" data-id="os-01" title="Air Velocity Runner Pro">
-                        <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=150&q=80" alt="Thumb 1" class="w-full h-full object-cover">
-                      </button>
-                      <button type="button" class="hero-switcher-btn w-10 h-10 rounded-xl overflow-hidden border-2 border-transparent hover:border-brand-orange focus:outline-none transition-all opacity-70 hover:opacity-100" data-id="os-02" title="Urban Street Glide V2">
-                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=150&q=80" alt="Thumb 2" class="w-full h-full object-cover">
-                      </button>
-                      <button type="button" class="hero-switcher-btn w-10 h-10 rounded-xl overflow-hidden border-2 border-transparent hover:border-brand-orange focus:outline-none transition-all opacity-70 hover:opacity-100" data-id="os-07" title="Oxford Royale Leather">
-                        <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=150&q=80" alt="Thumb 3" class="w-full h-full object-cover">
-                      </button>
+                  <!-- Shoe Image -->
+                  <div class="relative overflow-hidden bg-gradient-to-b from-gray-800 to-gray-900 hero-img-box">
+                    <img id="hero-featured-image"
+                      src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1200&q=85"
+                      alt="Owen Shoes Featured"
+                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 hero-img-fade"
+                      loading="eager">
+                    <!-- Gradient overlay at bottom -->
+                    <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-gray-900 to-transparent"></div>
+                  </div>
+
+                  <!-- Card Meta -->
+                  <div class="p-5 space-y-3">
+                    <div class="flex items-start justify-between">
+                      <div>
+                        <span id="hero-badge-tag" class="text-xxs font-black text-brand-orange uppercase tracking-wider">Seri Lari Unggulan</span>
+                        <h2 id="hero-shoe-title" class="text-lg font-black text-white mt-0.5">Air Velocity Runner Pro</h2>
+                        <p id="hero-shoe-desc" class="text-xs text-gray-400 mt-0.5">Bantalan responsif Air Foam busa ganda</p>
+                      </div>
+                      <div class="text-right flex-shrink-0 ml-3">
+                        <span id="hero-original-price" class="text-xs text-gray-500 line-through block">Rp 1.499.000</span>
+                        <p id="hero-discount-price" class="text-lg font-black text-brand-orange">Rp 1.199.000</p>
+                      </div>
+                    </div>
+
+                    <!-- Thumbnail Switcher -->
+                    <div class="flex items-center justify-between pt-3 border-t border-gray-800">
+                      <span class="text-xxs font-bold text-gray-500 uppercase tracking-wider">Model Populer:</span>
+                      <div class="flex items-center space-x-2">
+                        <button type="button" class="hero-switcher-btn w-11 h-11 rounded-xl overflow-hidden border-2 border-brand-orange focus:outline-none transition-all shadow-orange" data-id="os-01" title="Air Velocity Runner Pro">
+                          <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=200&q=70" alt="" class="w-full h-full object-cover">
+                        </button>
+                        <button type="button" class="hero-switcher-btn w-11 h-11 rounded-xl overflow-hidden border-2 border-transparent hover:border-brand-orange focus:outline-none transition-all opacity-60 hover:opacity-100" data-id="os-02" title="Urban Street Glide V2">
+                          <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=200&q=70" alt="" class="w-full h-full object-cover">
+                        </button>
+                        <button type="button" class="hero-switcher-btn w-11 h-11 rounded-xl overflow-hidden border-2 border-transparent hover:border-brand-orange focus:outline-none transition-all opacity-60 hover:opacity-100" data-id="os-07" title="Oxford Royale Leather">
+                          <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=200&q=70" alt="" class="w-full h-full object-cover">
+                        </button>
+                        <button type="button" class="hero-switcher-btn w-11 h-11 rounded-xl overflow-hidden border-2 border-transparent hover:border-brand-orange focus:outline-none transition-all opacity-60 hover:opacity-100" data-id="os-06" title="Nomad Knit Slip-On">
+                          <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=200&q=70" alt="" class="w-full h-full object-cover">
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- SECTION KATEGORI CEPAT (Interactive Modern Cards) -->
-    <section id="kategori" class="py-16 bg-gray-950 border-b border-gray-800">
+    <!-- ═══════════════════════════════════════════════════════
+         KATEGORI
+    ═══════════════════════════════════════════════════════ -->
+    <section id="kategori" class="py-16 bg-brand-dark border-t border-gray-900">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Eksplorasi Gaya</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Pilihan Kategori Sepatu</h2>
-          <p class="text-sm text-gray-400 mt-2">Disesuaikan untuk berbagai skenario harian: olahraga, kerja kantor, hingga streetwear santai.</p>
+        <div class="text-center mb-12 reveal">
+          <span class="section-label">Eksplorasi Gaya</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-3">Pilihan Kategori Sepatu</h2>
+          <p class="text-sm text-gray-500 mt-2 max-w-lg mx-auto">Temukan style yang sesuai skenario harian Anda — olahraga, kerja kantor, hingga streetwear santai.</p>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-          <button type="button" class="category-card p-6 rounded-2xl bg-gray-900 border border-gray-800 hover:border-brand-orange transition-all text-center group focus:outline-none" data-cat="Sneakers">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-gray-800 group-hover:bg-brand-orange text-white flex items-center justify-center transition-all duration-300 mb-3 group-hover:scale-110 shadow">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          <button type="button" class="category-card reveal reveal-delay-1" data-cat="Sneakers">
+            <div class="cat-icon-wrap">
+              <svg class="w-7 h-7 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
             </div>
-            <h3 class="font-bold text-sm text-white group-hover:text-brand-orange transition-colors">Sneakers</h3>
-            <p class="text-xs text-gray-400 mt-0.5">Streetwear Trendi</p>
+            <h3 class="font-bold text-sm text-white">Sneakers</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Streetwear Trendi</p>
           </button>
 
-          <button type="button" class="category-card p-6 rounded-2xl bg-gray-900 border border-gray-800 hover:border-brand-orange transition-all text-center group focus:outline-none" data-cat="Running Shoes">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-gray-800 group-hover:bg-brand-orange text-white flex items-center justify-center transition-all duration-300 mb-3 group-hover:scale-110 shadow">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <button type="button" class="category-card reveal reveal-delay-2" data-cat="Running Shoes">
+            <div class="cat-icon-wrap">
+              <svg class="w-7 h-7 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
             </div>
-            <h3 class="font-bold text-sm text-white group-hover:text-brand-orange transition-colors">Running</h3>
-            <p class="text-xs text-gray-400 mt-0.5">Bantalan Ringan</p>
+            <h3 class="font-bold text-sm text-white">Running</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Bantalan Ringan</p>
           </button>
 
-          <button type="button" class="category-card p-6 rounded-2xl bg-gray-900 border border-gray-800 hover:border-brand-orange transition-all text-center group focus:outline-none" data-cat="Casual Shoes">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-gray-800 group-hover:bg-brand-orange text-white flex items-center justify-center transition-all duration-300 mb-3 group-hover:scale-110 shadow">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+          <button type="button" class="category-card reveal reveal-delay-3" data-cat="Casual Shoes">
+            <div class="cat-icon-wrap">
+              <svg class="w-7 h-7 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+              </svg>
             </div>
-            <h3 class="font-bold text-sm text-white group-hover:text-brand-orange transition-colors">Casual</h3>
-            <p class="text-xs text-gray-400 mt-0.5">Hangout Santai</p>
+            <h3 class="font-bold text-sm text-white">Casual</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Hangout Santai</p>
           </button>
 
-          <button type="button" class="category-card p-6 rounded-2xl bg-gray-900 border border-gray-800 hover:border-brand-orange transition-all text-center group focus:outline-none" data-cat="Slip-On">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-gray-800 group-hover:bg-brand-orange text-white flex items-center justify-center transition-all duration-300 mb-3 group-hover:scale-110 shadow">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          <button type="button" class="category-card reveal reveal-delay-4" data-cat="Slip-On">
+            <div class="cat-icon-wrap">
+              <svg class="w-7 h-7 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
             </div>
-            <h3 class="font-bold text-sm text-white group-hover:text-brand-orange transition-colors">Slip-On</h3>
-            <p class="text-xs text-gray-400 mt-0.5">Praktis Tanpa Tali</p>
+            <h3 class="font-bold text-sm text-white">Slip-On</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Praktis Tanpa Tali</p>
           </button>
 
-          <button type="button" class="category-card p-6 rounded-2xl bg-gray-900 border border-gray-800 hover:border-brand-orange transition-all text-center group focus:outline-none col-span-2 md:col-span-1" data-cat="Formal Shoes">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-gray-800 group-hover:bg-brand-orange text-white flex items-center justify-center transition-all duration-300 mb-3 group-hover:scale-110 shadow">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          <button type="button" class="category-card reveal reveal-delay-5 col-span-2 md:col-span-1" data-cat="Formal Shoes">
+            <div class="cat-icon-wrap">
+              <svg class="w-7 h-7 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
             </div>
-            <h3 class="font-bold text-sm text-white group-hover:text-brand-orange transition-colors">Formal</h3>
-            <p class="text-xs text-gray-400 mt-0.5">Kulit Asli Elegan</p>
+            <h3 class="font-bold text-sm text-white">Formal</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Kulit Asli Elegan</p>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- HIGHLIGHT TABS: SEMUA, UNGGULAN, TERBARU, TERLARIS -->
-    <section class="py-8 bg-gray-900/50 border-b border-gray-800">
+    <!-- ═══════════════════════════════════════════════════════
+         COLLECTION TABS + FILTER BAR
+    ═══════════════════════════════════════════════════════ -->
+    <section class="py-8 bg-brand-black border-t border-gray-900">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h2 class="text-xl sm:text-2xl font-black text-white">Koleksi Terkurasi</h2>
-            <p class="text-xs sm:text-sm text-gray-400">Pilihan model sepatu paling diminati dan paling banyak dipesan</p>
+            <p class="text-xs text-gray-500 mt-0.5">Model sepatu paling diminati dan paling banyak dipesan</p>
           </div>
-          <!-- Filter Tabs -->
-          <div class="inline-flex p-1 rounded-2xl bg-gray-800 border border-gray-700 text-xs font-semibold shadow-inner">
-            <button id="tab-all" type="button" class="tab-btn px-4 py-2 rounded-xl bg-brand-orange text-white transition-all shadow" data-tag="all">Semua</button>
-            <button id="tab-featured" type="button" class="tab-btn px-4 py-2 rounded-xl text-gray-300 hover:text-white transition-all" data-tag="Unggulan">Unggulan</button>
-            <button id="tab-new" type="button" class="tab-btn px-4 py-2 rounded-xl text-gray-300 hover:text-white transition-all" data-tag="Terbaru">Terbaru</button>
-            <button id="tab-best" type="button" class="tab-btn px-4 py-2 rounded-xl text-gray-300 hover:text-white transition-all" data-tag="Terlaris">Terlaris</button>
+          <div class="tab-group">
+            <button id="tab-all"      type="button" class="tab-btn active-tab" data-tag="all">Semua</button>
+            <button id="tab-featured" type="button" class="tab-btn" data-tag="Unggulan">Unggulan</button>
+            <button id="tab-new"      type="button" class="tab-btn" data-tag="Terbaru">Terbaru</button>
+            <button id="tab-best"     type="button" class="tab-btn" data-tag="Terlaris">Terlaris</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- KATALOG UTAMA & MULTI-FILTER SECTION -->
-    <section id="katalog" class="py-16 bg-brand-dark min-h-screen">
+    <!-- ═══════════════════════════════════════════════════════
+         KATALOG UTAMA
+    ═══════════════════════════════════════════════════════ -->
+    <section id="katalog" class="py-10 bg-brand-black min-h-screen">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Controls Filter Bar -->
-        <div class="bg-gray-900/90 p-5 rounded-3xl border border-gray-800 shadow-2xl mb-8 glass-panel">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <!-- Search Bar -->
-            <div class="md:col-span-5 relative">
-              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-              </span>
-              <input id="search-input" type="text" placeholder="Cari nama sepatu (cth: Runner, Oxford, Slip-On)..." class="w-full pl-11 pr-4 py-3 bg-gray-950 border border-gray-800 rounded-2xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all">
-            </div>
 
-            <!-- Category Filter Dropdown -->
+        <!-- Filter Bar -->
+        <div class="control-bar mb-8">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+            <!-- Search -->
+            <div class="md:col-span-5 relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+              </span>
+              <input id="search-input" type="text" placeholder="Cari sepatu (cth: Runner, Oxford, Slip-On)..."
+                class="w-full pl-10 pr-4 py-2.5 bg-black border border-gray-800 rounded-xl text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all">
+            </div>
+            <!-- Category -->
             <div class="md:col-span-3">
-              <label for="category-select" class="sr-only">Filter Kategori</label>
-              <select id="category-select" class="w-full px-4 py-3 bg-gray-950 border border-gray-800 rounded-2xl text-sm text-white focus:outline-none focus:border-brand-orange transition-all">
+              <select id="category-select" class="control-select w-full px-3.5 py-2.5 text-sm text-white rounded-xl">
                 <option value="all">Semua Kategori</option>
                 <option value="Sneakers">Sneakers</option>
                 <option value="Running Shoes">Running Shoes</option>
@@ -315,188 +366,202 @@
                 <option value="Formal Shoes">Formal Shoes</option>
               </select>
             </div>
-
-            <!-- Price Range Dropdown -->
+            <!-- Price -->
             <div class="md:col-span-2">
-              <label for="price-range-select" class="sr-only">Rentang Harga</label>
-              <select id="price-range-select" class="w-full px-4 py-3 bg-gray-950 border border-gray-800 rounded-2xl text-sm text-white focus:outline-none focus:border-brand-orange transition-all">
+              <select id="price-range-select" class="control-select w-full px-3.5 py-2.5 text-sm text-white rounded-xl">
                 <option value="all">Semua Harga</option>
-                <option value="under-800">&lt; Rp 800.000</option>
-                <option value="800-1200">Rp 800rb - 1.2jt</option>
-                <option value="above-1200">&gt; Rp 1.200.000</option>
+                <option value="under-800">&lt; Rp 800rb</option>
+                <option value="800-1200">Rp 800rb – 1.2jt</option>
+                <option value="above-1200">&gt; Rp 1.2jt</option>
               </select>
             </div>
-
-            <!-- Sort By Dropdown -->
+            <!-- Sort -->
             <div class="md:col-span-2">
-              <label for="sort-select" class="sr-only">Urutkan</label>
-              <select id="sort-select" class="w-full px-4 py-3 bg-gray-950 border border-gray-800 rounded-2xl text-sm text-white focus:outline-none focus:border-brand-orange transition-all">
+              <select id="sort-select" class="control-select w-full px-3.5 py-2.5 text-sm text-white rounded-xl">
                 <option value="default">Urutan Standar</option>
-                <option value="price-low">Harga: Termurah</option>
-                <option value="price-high">Harga: Termahal</option>
-                <option value="name-az">Nama: A - Z</option>
+                <option value="price-low">Harga Termurah</option>
+                <option value="price-high">Harga Termahal</option>
+                <option value="name-az">Nama A – Z</option>
               </select>
             </div>
           </div>
 
-          <!-- Quick Suggestion Chips & Active Filter Indicator -->
-          <div class="mt-4 pt-4 border-t border-gray-800 flex flex-wrap items-center justify-between text-xs text-gray-400 gap-3">
-            <div class="flex items-center space-x-2 overflow-x-auto py-1">
-              <span class="text-xxs uppercase tracking-wider font-bold text-gray-500">Cari Cepat:</span>
-              <button type="button" class="quick-chip px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-brand-orange hover:text-white transition-colors" data-keyword="Runner">Runner</button>
-              <button type="button" class="quick-chip px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-brand-orange hover:text-white transition-colors" data-keyword="Sneakers">Sneakers</button>
-              <button type="button" class="quick-chip px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-brand-orange hover:text-white transition-colors" data-keyword="Oxford">Oxford Formal</button>
-              <button type="button" class="quick-chip px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-brand-orange hover:text-white transition-colors" data-keyword="Slip-On">Slip-On</button>
+          <!-- Quick Chips + Count -->
+          <div class="mt-4 pt-4 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xxs uppercase tracking-wider font-bold text-gray-600">Cari Cepat:</span>
+              <button type="button" class="quick-chip" data-keyword="Runner">Runner</button>
+              <button type="button" class="quick-chip" data-keyword="Sneakers">Sneakers</button>
+              <button type="button" class="quick-chip" data-keyword="Oxford">Oxford</button>
+              <button type="button" class="quick-chip" data-keyword="Slip-On">Slip-On</button>
+              <button type="button" class="quick-chip" data-keyword="Casual">Casual</button>
             </div>
-
-            <div class="flex items-center space-x-4">
+            <div class="flex items-center space-x-4 text-xs text-gray-500">
               <span>Menampilkan: <strong id="product-count" class="font-bold text-white">0</strong> produk</span>
-              <button id="reset-filter-btn" type="button" class="text-brand-orange hover:underline focus:outline-none font-semibold">
-                Reset Filter
-              </button>
+              <button id="reset-filter-btn" type="button" class="text-brand-orange hover:underline font-semibold focus:outline-none">Reset Filter</button>
             </div>
           </div>
         </div>
 
-        <!-- Product Grid Container (Populated via JS using textContent for security) -->
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
-        <!-- Empty State Container -->
-        <div id="empty-state" class="hidden py-16 text-center">
-          <div class="w-20 h-20 mx-auto rounded-full bg-gray-800/80 text-gray-500 flex items-center justify-center mb-4 border border-gray-700">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden py-20 text-center">
+          <div class="w-20 h-20 mx-auto rounded-full bg-gray-900 border border-gray-800 text-gray-600 flex items-center justify-center mb-4">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
           </div>
           <h3 class="text-lg font-bold text-white">Produk Tidak Ditemukan</h3>
-          <p class="text-sm text-gray-400 mt-1 max-w-sm mx-auto">Tidak ada sepatu yang cocok dengan kriteria filter atau pencarian Anda.</p>
-          <button id="empty-reset-btn" type="button" class="mt-4 px-6 py-2.5 rounded-2xl bg-brand-orange text-white text-xs font-bold uppercase tracking-wider hover:bg-orange-600 transition-colors">
+          <p class="text-sm text-gray-500 mt-1 max-w-sm mx-auto">Tidak ada sepatu yang cocok dengan filter Anda.</p>
+          <button id="empty-reset-btn" type="button"
+            class="mt-5 px-6 py-2.5 rounded-xl bg-brand-orange text-white text-sm font-bold hover:bg-orange-600 transition-colors shadow-orange">
             Lihat Semua Koleksi
           </button>
         </div>
+
       </div>
     </section>
 
-    <!-- TENTANG KAMI SECTION -->
-    <section id="tentang" class="py-20 bg-gray-950 border-t border-b border-gray-800">
+    <!-- ═══════════════════════════════════════════════════════
+         TENTANG KAMI
+    ═══════════════════════════════════════════════════════ -->
+    <section id="tentang" class="py-20 bg-brand-dark border-t border-gray-900">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-6 space-y-6">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-800 text-xs font-bold text-brand-orange uppercase">
-              <span>Nilai &amp; Standar Kualitas</span>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+          <!-- Left text -->
+          <div class="space-y-6 reveal-left">
+            <div>
+              <span class="section-label">Nilai &amp; Standar Kualitas</span>
+              <h2 class="text-3xl sm:text-4xl font-black text-white mt-3 leading-tight">
+                Dedikasi Kami untuk<br>
+                <span class="text-brand-orange">Langkah Terbaik Anda</span>
+              </h2>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">
-              Dedikasi Kami untuk <span class="text-brand-orange">Langkah Terbaik Anda</span>
-            </h2>
-            <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+            <p class="text-gray-400 leading-relaxed text-sm sm:text-base">
               OWEN SHOES lahir untuk menjawab kebutuhan alas kaki kontemporer yang tidak sekadar tampil menawan di foto, namun benar-benar ergonomis dan nyaman saat dipakai beraktivitas intensif dari pagi hingga malam.
             </p>
-            <p class="text-gray-400 leading-relaxed text-sm">
-              Kami bekerja sama dengan pengrajin kulit ahli dan menggunakan teknologi sol karet karbon berdaya cengkeram tinggi. Setiap pesanan diverifikasi secara cermat sebelum dikirim, serta didukung kemudahan konsultasi ukuran langsung bersama tim WhatsApp kami.
+            <p class="text-gray-500 leading-relaxed text-sm">
+              Kami bekerja sama dengan pengrajin kulit ahli dan teknologi sol karet karbon berdaya cengkeram tinggi. Setiap pesanan diverifikasi sebelum dikirim, didukung konsultasi ukuran langsung via WhatsApp kami.
             </p>
-            
+
             <div class="grid grid-cols-2 gap-4 pt-2">
-              <div class="p-5 rounded-2xl bg-gray-900 border border-gray-800">
+              <div class="feature-card">
+                <div class="w-9 h-9 rounded-xl bg-brand-orange bg-opacity-10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                </div>
                 <h3 class="font-bold text-white text-sm">Insole Busa Berdensitas Ganda</h3>
-                <p class="text-xs text-gray-400 mt-1">Meredam getaran saat melangkah sehingga tumit tidak lekas lelah.</p>
+                <p class="text-xs text-gray-500 mt-1">Meredam getaran sehingga tumit tidak lekas lelah.</p>
               </div>
-              <div class="p-5 rounded-2xl bg-gray-900 border border-gray-800">
+              <div class="feature-card">
+                <div class="w-9 h-9 rounded-xl bg-brand-orange bg-opacity-10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                  </svg>
+                </div>
                 <h3 class="font-bold text-white text-sm">Garansi Tukar Ukuran 7 Hari</h3>
-                <p class="text-xs text-gray-400 mt-1">Kurang pas di kaki? Kami ganti ukuran baru tanpa prosedur berbelit.</p>
+                <p class="text-xs text-gray-500 mt-1">Kurang pas di kaki? Kami ganti tanpa prosedur berbelit.</p>
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-6">
-            <div class="grid grid-cols-2 gap-4">
-              <div class="space-y-4">
-                <div class="rounded-3xl overflow-hidden shadow-2xl border border-gray-800">
-                  <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80" alt="Detail Jahitan Sepatu" class="w-full h-52 sm:h-64 object-cover" loading="lazy">
-                </div>
-                <div class="p-6 rounded-3xl bg-gray-900 border border-gray-800 text-center shadow-lg">
-                  <p class="text-3xl font-black text-brand-orange">15.000+</p>
-                  <p class="text-xs text-gray-400 font-semibold mt-1">Pasang Sepatu Terkirim</p>
-                </div>
+          <!-- Right stats + images -->
+          <div class="grid grid-cols-2 gap-5 reveal">
+            <div class="space-y-5">
+              <div class="rounded-3xl overflow-hidden shadow-2xl border border-gray-800 aspect-square">
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80"
+                  alt="Detail Jahitan Sepatu" class="w-full h-full object-cover" loading="lazy">
               </div>
-              <div class="space-y-4 pt-8">
-                <div class="p-6 rounded-3xl bg-gray-900 border border-gray-800 text-center shadow-lg">
-                  <p class="text-3xl font-black text-brand-orange">99.4%</p>
-                  <p class="text-xs text-gray-400 font-semibold mt-1">Tingkat Kepuasan Pelanggan</p>
-                </div>
-                <div class="rounded-3xl overflow-hidden shadow-2xl border border-gray-800">
-                  <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=700&q=80" alt="Material Sol Premium" class="w-full h-52 sm:h-64 object-cover" loading="lazy">
-                </div>
+              <div class="stat-card">
+                <p class="stat-num counter-num" data-target="15000">0</p>
+                <p class="text-xs text-gray-500 font-semibold mt-1">Pasang Terkirim</p>
+              </div>
+            </div>
+            <div class="space-y-5 pt-10">
+              <div class="stat-card">
+                <p class="stat-num">99.4%</p>
+                <p class="text-xs text-gray-500 font-semibold mt-1">Kepuasan Pelanggan</p>
+              </div>
+              <div class="rounded-3xl overflow-hidden shadow-2xl border border-gray-800 aspect-square">
+                <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=700&q=80"
+                  alt="Material Sol Premium" class="w-full h-full object-cover" loading="lazy">
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONI PELANGGAN (Social Proof) -->
-    <section id="testimoni" class="py-20 bg-brand-dark border-b border-gray-800">
+    <!-- ═══════════════════════════════════════════════════════
+         TESTIMONI
+    ═══════════════════════════════════════════════════════ -->
+    <section id="testimoni" class="py-20 bg-brand-black border-t border-gray-900">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Ulasan Nyata</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Kata Pelanggan OWEN SHOES</h2>
-          <p class="text-sm text-gray-400 mt-2">Dengarkan pengalaman autentik dari pembeli yang telah membuktikan kualitas dan kenyamanan sepatu kami.</p>
+        <div class="text-center mb-14 reveal">
+          <span class="section-label">Ulasan Nyata</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-3">Kata Pelanggan OWEN SHOES</h2>
+          <p class="text-sm text-gray-500 mt-2 max-w-lg mx-auto">Pengalaman autentik dari pembeli yang telah membuktikan kualitas kami.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-6 rounded-3xl bg-gray-900 border border-gray-800 flex flex-col justify-between shadow-xl">
+          <!-- Card 1 -->
+          <div class="testimonial-card reveal reveal-delay-1">
             <div>
-              <div class="flex items-center text-yellow-400 space-x-1 mb-3 text-sm">
-                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              <div class="flex text-yellow-400 space-x-0.5 mb-4 text-sm">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
               </div>
               <p class="text-sm text-gray-300 italic leading-relaxed">
-                "Air Velocity Runner-nya luar biasa empuk! Dipakai maraton 10K kaki nggak lecet sama sekali. Respon CS WhatsApp sangat sigap dan pengiriman ke Surabaya cuma 2 hari."
+                "Air Velocity Runner-nya luar biasa empuk! Dipakai maraton 10K kaki nggak lecet sama sekali. Respon CS WhatsApp sangat sigap, pengiriman ke Surabaya cuma 2 hari."
               </p>
             </div>
-            <div class="mt-6 flex items-center space-x-3 pt-4 border-t border-gray-800">
-              <div class="w-10 h-10 rounded-2xl bg-brand-orange text-white font-black flex items-center justify-center text-sm shadow">
-                RA
-              </div>
+            <div class="flex items-center space-x-3 pt-4 border-t border-gray-800">
+              <div class="w-10 h-10 rounded-xl bg-brand-orange text-white font-black flex items-center justify-center text-sm shadow-orange flex-shrink-0">RA</div>
               <div>
                 <h4 class="text-sm font-bold text-white">Rizky Ananda</h4>
-                <p class="text-xs text-gray-400">Pelari Komunitas • Jakarta</p>
+                <p class="text-xs text-gray-500">Pelari Komunitas • Jakarta</p>
               </div>
             </div>
           </div>
 
-          <div class="p-6 rounded-3xl bg-gray-900 border border-gray-800 flex flex-col justify-between shadow-xl">
+          <!-- Card 2 (featured) -->
+          <div class="testimonial-card testimonial-featured reveal reveal-delay-2">
             <div>
-              <div class="flex items-center text-yellow-400 space-x-1 mb-3 text-sm">
-                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              <div class="flex text-yellow-400 space-x-0.5 mb-4 text-sm">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
               </div>
               <p class="text-sm text-gray-300 italic leading-relaxed">
                 "Oxford Royale Leather-nya cakep parah! Kulit aslinya wangi, jahitan rapi, dan dipakai saat meeting kantor kelihatan mewah banget. Worth every rupiah!"
               </p>
             </div>
-            <div class="mt-6 flex items-center space-x-3 pt-4 border-t border-gray-800">
-              <div class="w-10 h-10 rounded-2xl bg-gray-800 text-white font-black flex items-center justify-center text-sm border border-gray-700">
-                DS
-              </div>
+            <div class="flex items-center space-x-3 pt-4 border-t border-gray-800">
+              <div class="w-10 h-10 rounded-xl bg-gray-800 text-white font-black flex items-center justify-center text-sm border border-gray-700 flex-shrink-0">DS</div>
               <div>
                 <h4 class="text-sm font-bold text-white">Dimas Setiawan</h4>
-                <p class="text-xs text-gray-400">Marketing Director • Bandung</p>
+                <p class="text-xs text-gray-500">Marketing Director • Bandung</p>
               </div>
             </div>
           </div>
 
-          <div class="p-6 rounded-3xl bg-gray-900 border border-gray-800 flex flex-col justify-between shadow-xl">
+          <!-- Card 3 -->
+          <div class="testimonial-card reveal reveal-delay-3">
             <div>
-              <div class="flex items-center text-yellow-400 space-x-1 mb-3 text-sm">
-                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              <div class="flex text-yellow-400 space-x-0.5 mb-4 text-sm">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
               </div>
               <p class="text-sm text-gray-300 italic leading-relaxed">
-                "Awalnya ragu pilih ukuran 39 atau 40, tapi admin di WA ngasih panduan size chart presisi banget. Pas sampai ukurannya pas di kaki. Slip-on nya ringan banget!"
+                "Awalnya ragu pilih 39 atau 40, tapi admin WA kasih panduan size chart presisi. Pas sampai, ukurannya pas di kaki. Slip-on-nya ringan banget!"
               </p>
             </div>
-            <div class="mt-6 flex items-center space-x-3 pt-4 border-t border-gray-800">
-              <div class="w-10 h-10 rounded-2xl bg-brand-orange text-white font-black flex items-center justify-center text-sm shadow">
-                CL
-              </div>
+            <div class="flex items-center space-x-3 pt-4 border-t border-gray-800">
+              <div class="w-10 h-10 rounded-xl bg-brand-orange text-white font-black flex items-center justify-center text-sm shadow-orange flex-shrink-0">CL</div>
               <div>
                 <h4 class="text-sm font-bold text-white">Clara Lestari</h4>
-                <p class="text-xs text-gray-400">Content Creator • Yogyakarta</p>
+                <p class="text-xs text-gray-500">Content Creator • Yogyakarta</p>
               </div>
             </div>
           </div>
@@ -504,197 +569,232 @@
       </div>
     </section>
 
-    <!-- CALL TO ACTION WHATSAPP BANNER -->
-    <section class="py-14 bg-gradient-to-r from-gray-900 via-black to-gray-900 border-b border-gray-800 relative overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <h2 class="text-2xl sm:text-3xl font-black text-white">Butuh Rekomendasi Ukuran atau Model?</h2>
-        <p class="text-sm sm:text-base text-gray-300 max-w-xl mx-auto mt-2">
+    <!-- ═══════════════════════════════════════════════════════
+         CTA WHATSAPP BANNER
+    ═══════════════════════════════════════════════════════ -->
+    <section class="cta-bg py-16 border-t border-gray-900">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+        <span class="section-label mb-4 inline-block">Siap Membantu</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-white mt-2 leading-tight">
+          Butuh Rekomendasi Ukuran<br class="hidden sm:block"> atau Model Sepatu?
+        </h2>
+        <p class="text-sm sm:text-base text-gray-400 max-w-xl mx-auto mt-3">
           Konsultan produk kami siap membantu Anda memilih sepatu yang tepat dan memeriksa ketersediaan nomor kaki secara langsung.
         </p>
-        <div class="mt-6">
-          <a id="cta-direct-wa" href="https://wa.me/6281234567890?text=Halo%20Admin%20OWEN%20SHOES%2C%20saya%20ingin%20konsultasi%20pilihan%20sepatu%20yang%20cocok%20untuk%20saya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 px-8 py-4 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm shadow-xl transition-all transform hover:scale-105">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-            <span>Konsultasi Ukuran via WhatsApp</span>
+        <div class="mt-8">
+          <a id="cta-direct-wa"
+            href="https://wa.me/6281377178981?text=Halo%20Admin%20OWEN%20SHOES%2C%20saya%20ingin%20konsultasi%20pilihan%20sepatu."
+            target="_blank" rel="noopener noreferrer"
+            class="btn-primary btn-wa-gradient inline-flex">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+            </svg>
+            Konsultasi via WhatsApp Sekarang
           </a>
         </div>
       </div>
     </section>
+
   </main>
 
-  <!-- FOOTER -->
-  <footer id="kontak" class="bg-black text-gray-400 border-t border-gray-800 pt-16 pb-12">
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer id="kontak" class="bg-black border-t border-gray-900 pt-16 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
-        <!-- Col 1: Brand Info -->
+        <!-- Brand -->
         <div class="lg:col-span-2 space-y-4">
           <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-orange to-red-600 flex items-center justify-center font-black text-white text-lg shadow-orange">
-              OS
-            </div>
-            <span class="text-xl font-black tracking-wider text-white">
-              OWEN<span class="text-brand-orange">SHOES</span>
-            </span>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-orange to-red-700 flex items-center justify-center font-black text-white text-lg shadow-orange">OS</div>
+            <span class="text-xl font-black tracking-wider text-white">OWEN<span class="text-brand-orange">SHOES</span></span>
           </div>
-          <p class="text-sm text-gray-400 max-w-sm leading-relaxed">
-            OWEN SHOES adalah destinasi belanja footwear premium pria &amp; wanita. Kualitas original bergaransi resmi, material terbaik, dan pemesanan praktis via WhatsApp terverifikasi.
+          <p class="text-sm text-gray-500 max-w-xs leading-relaxed">
+            Destinasi belanja footwear premium pria &amp; wanita. Kualitas original bergaransi resmi, material terbaik, pemesanan praktis via WhatsApp terverifikasi.
           </p>
-          <div class="flex items-center space-x-3 pt-2">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-gray-800 hover:bg-brand-orange text-gray-300 hover:text-white flex items-center justify-center transition-colors shadow" title="Instagram">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <div class="flex items-center space-x-2 pt-1">
+            <a href="https://instagram.com/aryaarfnd" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Instagram @aryaarfnd">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
             </a>
-            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-gray-800 hover:bg-green-600 text-gray-300 hover:text-white flex items-center justify-center transition-colors shadow" title="WhatsApp Customer Service">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <a href="https://wa.me/6281377178981" target="_blank" rel="noopener noreferrer" class="footer-social-btn hover:bg-green-600" title="WhatsApp 0813-7717-8981">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+              </svg>
             </a>
           </div>
         </div>
 
-        <!-- Col 2: Kategori Nav -->
+        <!-- Kategori Nav -->
         <div>
           <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">Kategori</h4>
           <ul class="space-y-2 text-sm">
-            <li><a href="#katalog" class="footer-filter-link hover:text-brand-orange transition-colors" data-cat="Sneakers">Sneakers</a></li>
-            <li><a href="#katalog" class="footer-filter-link hover:text-brand-orange transition-colors" data-cat="Running Shoes">Running Shoes</a></li>
-            <li><a href="#katalog" class="footer-filter-link hover:text-brand-orange transition-colors" data-cat="Casual Shoes">Casual Shoes</a></li>
-            <li><a href="#katalog" class="footer-filter-link hover:text-brand-orange transition-colors" data-cat="Slip-On">Slip-On</a></li>
-            <li><a href="#katalog" class="footer-filter-link hover:text-brand-orange transition-colors" data-cat="Formal Shoes">Formal Shoes</a></li>
+            <li><a href="#katalog" class="footer-filter-link text-gray-500 hover:text-brand-orange transition-colors" data-cat="Sneakers">Sneakers</a></li>
+            <li><a href="#katalog" class="footer-filter-link text-gray-500 hover:text-brand-orange transition-colors" data-cat="Running Shoes">Running Shoes</a></li>
+            <li><a href="#katalog" class="footer-filter-link text-gray-500 hover:text-brand-orange transition-colors" data-cat="Casual Shoes">Casual Shoes</a></li>
+            <li><a href="#katalog" class="footer-filter-link text-gray-500 hover:text-brand-orange transition-colors" data-cat="Slip-On">Slip-On</a></li>
+            <li><a href="#katalog" class="footer-filter-link text-gray-500 hover:text-brand-orange transition-colors" data-cat="Formal Shoes">Formal Shoes</a></li>
           </ul>
         </div>
 
-        <!-- Col 3: Layanan & Panduan -->
+        <!-- Bantuan -->
         <div>
-          <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">Bantuan &amp; Panduan</h4>
+          <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">Bantuan</h4>
           <ul class="space-y-2 text-sm">
-            <li><button id="footer-size-guide-btn" type="button" class="hover:text-brand-orange transition-colors text-left focus:outline-none">Tabel Ukuran Sepatu</button></li>
-            <li><a href="#tentang" class="hover:text-brand-orange transition-colors">Garansi Tukar Ukuran</a></li>
-            <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="hover:text-brand-orange transition-colors">Konfirmasi Pembayaran</a></li>
-            <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="hover:text-brand-orange transition-colors">Lacak Resi Pengiriman</a></li>
+            <li><button id="footer-size-guide-btn" type="button" class="text-gray-500 hover:text-brand-orange transition-colors text-left focus:outline-none">Tabel Ukuran Sepatu</button></li>
+            <li><a href="#tentang" class="text-gray-500 hover:text-brand-orange transition-colors">Garansi Tukar Ukuran</a></li>
+            <li><a href="https://wa.me/6281377178981" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-brand-orange transition-colors">Konfirmasi Pembayaran</a></li>
+            <li><a href="https://wa.me/6281377178981" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-brand-orange transition-colors">Lacak Resi Pengiriman</a></li>
           </ul>
         </div>
 
-        <!-- Col 4: Alamat & Kontak -->
-        <div class="lg:col-span-1">
-          <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">Lokasi Butik</h4>
-          <div class="space-y-2 text-sm text-gray-400">
-            <p class="leading-relaxed">
-              Jl. Senopati Raya No. 88, Kebayoran Baru, Jakarta Selatan, DKI Jakarta 12190
+        <!-- Kontak & Jam -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">Lokasi &amp; Kontak</h4>
+          <div class="space-y-2 text-sm text-gray-500">
+            <p class="leading-relaxed"><strong class="text-white">Alamat:</strong><br>Langsa, Aceh</p>
+            <p><strong class="text-white">WhatsApp:</strong><br>
+              <a href="https://wa.me/6281377178981" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:underline font-semibold">0813-7717-8981</a>
             </p>
-            <p class="pt-1">
-              <strong class="text-white">WhatsApp Resmi:</strong><br>
-              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:underline font-semibold">+62 812-3456-7890</a>
+            <p><strong class="text-white">Instagram:</strong><br>
+              <a href="https://instagram.com/aryaarfnd" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:underline font-semibold">@aryaarfnd</a>
+            </p>
+            <p><strong class="text-white">Jam Operasional:</strong><br>
+              Senin – Sabtu: 09.00 – 21.00 WIB<br>Minggu: 10.00 – 18.00 WIB
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Copyright & Payment Badges -->
-      <div class="pt-8 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between text-xs text-gray-400 gap-4">
-        <p>&copy; 2026 OWEN SHOES. Seluruh hak cipta dilindungi undang-undang.</p>
-        <div class="flex items-center space-x-3 text-xxs font-semibold uppercase tracking-wider">
-          <span class="px-2.5 py-1 rounded-lg bg-gray-800 border border-gray-700 text-gray-300">BCA</span>
-          <span class="px-2.5 py-1 rounded-lg bg-gray-800 border border-gray-700 text-gray-300">Mandiri</span>
-          <span class="px-2.5 py-1 rounded-lg bg-gray-800 border border-gray-700 text-gray-300">BRI</span>
-          <span class="px-2.5 py-1 rounded-lg bg-gray-800 border border-gray-700 text-gray-300">QRIS</span>
-          <span class="px-2.5 py-1 rounded-lg bg-gray-800 border border-gray-700 text-brand-orange">COD Aman</span>
+      <!-- Bottom bar -->
+      <div class="pt-8 border-t border-gray-900 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-600">
+        <p>© 2026 OWEN SHOES. Seluruh hak cipta dilindungi undang-undang.</p>
+        <div class="flex items-center space-x-2">
+          <span class="px-2.5 py-1 rounded-lg bg-gray-900 border border-gray-800 text-gray-400 font-semibold">BCA</span>
+          <span class="px-2.5 py-1 rounded-lg bg-gray-900 border border-gray-800 text-gray-400 font-semibold">Mandiri</span>
+          <span class="px-2.5 py-1 rounded-lg bg-gray-900 border border-gray-800 text-gray-400 font-semibold">BRI</span>
+          <span class="px-2.5 py-1 rounded-lg bg-gray-900 border border-gray-800 text-gray-400 font-semibold">QRIS</span>
+          <span class="px-2.5 py-1 rounded-lg bg-gray-900 border border-gray-800 text-brand-orange font-semibold">COD Aman</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- MOBILE BOTTOM FLOATING DOCK (Modern Mobile-First App Navigation) -->
-  <div class="md:hidden fixed bottom-3 left-3 right-3 z-40 bg-gray-900/90 backdrop-blur-lg border border-gray-700/80 rounded-2xl shadow-2xl p-2 flex items-center justify-around">
-    <a href="#home" class="flex flex-col items-center p-1 text-gray-300 hover:text-brand-orange">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-      <span class="text-xxs font-semibold mt-0.5">Home</span>
+  <!-- ═══════════════════════════════════════════════════════
+       MOBILE BOTTOM DOCK
+  ═══════════════════════════════════════════════════════ -->
+  <div class="mobile-dock md:hidden">
+    <a href="#home" class="dock-btn">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+      </svg>
+      Home
     </a>
-    <a href="#katalog" class="flex flex-col items-center p-1 text-gray-300 hover:text-brand-orange">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-      <span class="text-xxs font-semibold mt-0.5">Katalog</span>
+    <a href="#katalog" class="dock-btn">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>
+      </svg>
+      Katalog
     </a>
-    <button id="mobile-dock-wishlist-btn" type="button" class="relative flex flex-col items-center p-1 text-gray-300 hover:text-brand-orange focus:outline-none">
-      <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-      <span class="text-xxs font-semibold mt-0.5">Disukai</span>
+    <button id="mobile-dock-wishlist-btn" type="button" class="dock-btn focus:outline-none">
+      <svg fill="currentColor" viewBox="0 0 24 24" class="text-red-500">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      Disukai
     </button>
-    <button id="mobile-dock-cart-btn" type="button" class="relative flex flex-col items-center p-1 text-brand-orange focus:outline-none">
+    <button id="mobile-dock-cart-btn" type="button" class="dock-btn text-brand-orange focus:outline-none">
       <div class="relative">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
         <span id="mobile-dock-badge" class="absolute -top-1 -right-2 bg-brand-orange text-white text-xxs font-black rounded-full h-4 w-4 flex items-center justify-center">0</span>
       </div>
-      <span class="text-xxs font-bold mt-0.5">Keranjang</span>
+      Keranjang
     </button>
   </div>
 
-  <!-- MODAL DETAIL PRODUK (Modern Multi-Angle Photo & Selection) -->
-  <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-200">
-    <div class="relative bg-gray-900 border border-gray-700/80 rounded-3xl max-w-2xl w-full max-h-screen overflow-y-auto shadow-2xl p-6 sm:p-8 glass-panel">
-      <!-- Close Button -->
-      <button id="modal-close-btn" type="button" class="absolute top-4 right-4 p-2 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white transition-colors focus:outline-none z-10" aria-label="Tutup Detail">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+  <!-- ═══════════════════════════════════════════════════════
+       MODAL DETAIL PRODUK
+  ═══════════════════════════════════════════════════════ -->
+  <div id="product-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="modal-panel max-w-2xl w-full overflow-y-auto p-6 sm:p-8">
+      <button id="modal-close-btn" type="button"
+        class="absolute top-4 right-4 p-2 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white transition-colors focus:outline-none z-10"
+        aria-label="Tutup">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
       </button>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
-        <!-- Photo Container with Wishlist Button -->
-        <div class="relative rounded-2xl overflow-hidden bg-gray-950 border border-gray-800">
-          <img id="modal-image" src="" alt="Detail Sepatu" class="w-full h-64 sm:h-80 object-cover object-center">
-          <button id="modal-wishlist-toggle" type="button" class="absolute top-3 right-3 p-2 rounded-xl bg-gray-900/80 backdrop-blur text-gray-300 hover:text-red-500 shadow transition-colors focus:outline-none" title="Tambah ke Disukai">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <!-- Image -->
+        <div class="relative rounded-2xl overflow-hidden bg-gray-900 border border-gray-800">
+          <img id="modal-image" src="" alt="Detail Sepatu" class="w-full h-72 sm:h-80 object-cover object-center">
+          <button id="modal-wishlist-toggle" type="button"
+            class="btn-wishlist-overlay absolute top-3 right-3 p-2 rounded-xl text-gray-400 hover:text-red-500 transition-colors focus:outline-none">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
           </button>
         </div>
 
         <!-- Details -->
         <div class="space-y-4">
-          <div class="flex items-center space-x-2">
-            <span id="modal-badge" class="px-3 py-0.5 rounded-full text-xxs font-black uppercase tracking-wider bg-brand-orange text-white shadow"></span>
-            <span id="modal-category" class="text-xs font-semibold text-gray-400 uppercase tracking-wider"></span>
+          <div class="flex items-center space-x-2 flex-wrap gap-1">
+            <span id="modal-badge" class="badge badge-top"></span>
+            <span id="modal-category" class="text-xs font-semibold text-gray-500 uppercase tracking-wider"></span>
           </div>
-
           <h2 id="modal-title" class="text-xl sm:text-2xl font-black text-white"></h2>
-
           <div class="flex items-baseline space-x-3">
             <span id="modal-discount-price" class="text-2xl font-black text-brand-orange"></span>
             <span id="modal-original-price" class="text-sm text-gray-500 line-through"></span>
           </div>
-
-          <p id="modal-description" class="text-xs sm:text-sm text-gray-300 leading-relaxed"></p>
-
-          <!-- Stock Indicator -->
+          <p id="modal-description" class="text-sm text-gray-400 leading-relaxed"></p>
           <div class="flex items-center space-x-2 text-xs">
-            <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
-            <span class="text-gray-300">Stok Siap Kirim: <strong id="modal-stock" class="text-white"></strong> pasang</span>
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            <span class="text-gray-400">Stok Siap Kirim: <strong id="modal-stock" class="text-white"></strong> pasang</span>
           </div>
 
-          <!-- Color Selector -->
+          <!-- Colors -->
           <div>
-            <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-1.5">Varian Warna:</label>
+            <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Varian Warna:</label>
             <div id="modal-colors-container" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <!-- Size Selector (38 - 45) -->
+          <!-- Sizes -->
           <div>
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center justify-between mb-2">
               <label class="text-xs font-bold text-gray-300 uppercase tracking-wider">Pilih Ukuran (EU):</label>
-              <button id="modal-size-guide-link" type="button" class="text-xxs text-brand-orange hover:underline focus:outline-none font-semibold">Tabel Panduan CM</button>
+              <button id="modal-size-guide-link" type="button" class="text-xxs text-brand-orange hover:underline font-semibold focus:outline-none">Panduan CM</button>
             </div>
             <div id="modal-sizes-container" class="grid grid-cols-6 gap-1.5"></div>
           </div>
 
-          <!-- Quantity Selector -->
+          <!-- Quantity -->
           <div class="flex items-center justify-between pt-2 border-t border-gray-800">
-            <span class="text-xs font-bold text-gray-300 uppercase tracking-wider">Kuantitas:</span>
+            <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Kuantitas:</span>
             <div class="inline-flex items-center rounded-xl bg-gray-800 border border-gray-700">
-              <button id="modal-qty-minus" type="button" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white focus:outline-none font-bold">-</button>
+              <button id="modal-qty-minus" type="button" class="w-9 h-9 flex items-center justify-center text-gray-300 hover:text-white font-bold text-lg focus:outline-none">−</button>
               <span id="modal-qty-value" class="w-10 text-center font-bold text-sm text-white">1</span>
-              <button id="modal-qty-plus" type="button" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white focus:outline-none font-bold">+</button>
+              <button id="modal-qty-plus" type="button" class="w-9 h-9 flex items-center justify-center text-gray-300 hover:text-white font-bold text-lg focus:outline-none">+</button>
             </div>
           </div>
 
           <!-- Action Buttons -->
-          <div class="pt-2 space-y-2">
-            <button id="modal-add-cart-btn" type="button" class="w-full py-3.5 rounded-2xl bg-brand-orange text-white font-extrabold text-sm hover:bg-orange-600 transition-all shadow-orange flex items-center justify-center space-x-2 focus:outline-none">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-              <span>Tambah ke Keranjang</span>
+          <div class="space-y-2 pt-1">
+            <button id="modal-add-cart-btn" type="button"
+              class="btn-primary w-full">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              </svg>
+              Tambah ke Keranjang
             </button>
-            <button id="modal-instant-wa-btn" type="button" class="w-full py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs transition-colors flex items-center justify-center space-x-2 focus:outline-none shadow">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <button id="modal-instant-wa-btn" type="button"
+              class="btn-wa w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center space-x-2 focus:outline-none transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+              </svg>
               <span>Pesan Langsung via WhatsApp</span>
             </button>
           </div>
@@ -703,199 +803,223 @@
     </div>
   </div>
 
-  <!-- MODAL PANDUAN UKURAN KAKI (SIZE GUIDE) -->
-  <div id="size-guide-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-200">
-    <div class="relative bg-gray-900 border border-gray-700/80 rounded-3xl max-w-xl w-full max-h-screen overflow-y-auto shadow-2xl p-6 sm:p-8 glass-panel">
-      <button id="size-guide-close-btn" type="button" class="absolute top-4 right-4 p-2 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-300 focus:outline-none" aria-label="Tutup Panduan">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+  <!-- ═══════════════════════════════════════════════════════
+       MODAL PANDUAN UKURAN
+  ═══════════════════════════════════════════════════════ -->
+  <div id="size-guide-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="modal-panel max-w-lg w-full overflow-y-auto p-6 sm:p-8">
+      <button id="size-guide-close-btn" type="button"
+        class="absolute top-4 right-4 p-2 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-400 focus:outline-none" aria-label="Tutup">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
       </button>
 
-      <div class="space-y-4">
-        <div class="flex items-center space-x-2">
-          <span class="w-8 h-8 rounded-xl bg-brand-orange text-white flex items-center justify-center font-bold text-sm">
-            📐
-          </span>
+      <div class="space-y-5">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-orange flex items-center justify-center text-xl shadow-orange">📐</div>
           <div>
             <h3 class="text-lg font-black text-white">Panduan Konversi Ukuran Kaki</h3>
-            <p class="text-xs text-gray-400">Standar Ukuran Standar Indonesia (EU to Centimeter)</p>
+            <p class="text-xs text-gray-500">Standar Indonesia – EU to Centimeter</p>
           </div>
         </div>
 
-        <div class="rounded-2xl overflow-hidden border border-gray-800 bg-gray-950">
+        <div class="rounded-2xl overflow-hidden border border-gray-800">
           <table class="w-full text-left text-xs">
             <thead class="bg-gray-800 text-gray-200 uppercase font-bold">
               <tr>
-                <th class="p-3">Ukuran (EU)</th>
+                <th class="p-3">EU</th>
                 <th class="p-3">Panjang Kaki (CM)</th>
-                <th class="p-3">Rekomendasi Kaki</th>
+                <th class="p-3">Rekomendasi</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-800 text-gray-300">
-              <tr><td class="p-2.5 font-bold text-brand-orange">38</td><td class="p-2.5">23.5 - 24.0 cm</td><td class="p-2.5">Normal / Ramping</td></tr>
-              <tr><td class="p-2.5 font-bold text-brand-orange">39</td><td class="p-2.5">24.1 - 24.5 cm</td><td class="p-2.5">Normal</td></tr>
-              <tr><td class="p-2.5 font-bold text-brand-orange">40</td><td class="p-2.5">24.6 - 25.0 cm</td><td class="p-2.5">Standar Pria / Wanita</td></tr>
-              <tr><td class="p-2.5 font-bold text-brand-orange">41</td><td class="p-2.5">25.1 - 25.5 cm</td><td class="p-2.5">Standar Populer</td></tr>
-              <tr><td class="p-2.5 font-bold text-brand-orange">42</td><td class="p-2.5">25.6 - 26.0 cm</td><td class="p-2.5">Standar Populer</td></tr>
-              <tr><td class="p-2.5 font-bold text-brand-orange">43</td><td class="p-2.5">26.1 - 26.5 cm</td><td class="p-2.5">Normal / Lebar</td></tr>
-              <tr><td class="p-2.5 font-bold text-brand-orange">44</td><td class="p-2.5">26.6 - 27.0 cm</td><td class="p-2.5">Kaki Lebar</td></tr>
-              <tr><td class="p-2.5 font-bold text-brand-orange">45</td><td class="p-2.5">27.1 - 27.5 cm</td><td class="p-2.5">Kaki Ekstra Lebar</td></tr>
+              <tr class="hover:bg-gray-900 transition-colors"><td class="p-2.5 font-bold text-brand-orange">38</td><td class="p-2.5">23.5 – 24.0</td><td class="p-2.5">Normal / Ramping</td></tr>
+              <tr class="hover:bg-gray-900 transition-colors"><td class="p-2.5 font-bold text-brand-orange">39</td><td class="p-2.5">24.1 – 24.5</td><td class="p-2.5">Normal</td></tr>
+              <tr class="hover:bg-gray-900 transition-colors"><td class="p-2.5 font-bold text-brand-orange">40</td><td class="p-2.5">24.6 – 25.0</td><td class="p-2.5">Standar Pria / Wanita</td></tr>
+              <tr class="hover:bg-gray-900 transition-colors"><td class="p-2.5 font-bold text-brand-orange">41</td><td class="p-2.5">25.1 – 25.5</td><td class="p-2.5">Standar Populer</td></tr>
+              <tr class="hover:bg-gray-900 transition-colors"><td class="p-2.5 font-bold text-brand-orange">42</td><td class="p-2.5">25.6 – 26.0</td><td class="p-2.5">Standar Populer</td></tr>
+              <tr class="hover:bg-gray-900 transition-colors"><td class="p-2.5 font-bold text-brand-orange">43</td><td class="p-2.5">26.1 – 26.5</td><td class="p-2.5">Normal / Lebar</td></tr>
+              <tr class="hover:bg-gray-900 transition-colors"><td class="p-2.5 font-bold text-brand-orange">44</td><td class="p-2.5">26.6 – 27.0</td><td class="p-2.5">Kaki Lebar</td></tr>
+              <tr class="hover:bg-gray-900 transition-colors"><td class="p-2.5 font-bold text-brand-orange">45</td><td class="p-2.5">27.1 – 27.5</td><td class="p-2.5">Kaki Ekstra Lebar</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div class="p-4 rounded-2xl bg-gray-800/60 border border-gray-700/80 text-xs text-gray-300 space-y-1.5">
-          <p class="font-bold text-white">💡 Tips Pengukuran Mandiri di Rumah:</p>
-          <p>1. Letakkan telapak kaki di atas selembar kertas HVS putih.</p>
-          <p>2. Buat garis lurus di ujung jari terpanjang dan bagian tumit terbelakang.</p>
-          <p>3. Ukur jarak kedua garis dengan penggaris (dalam satuan centimeter).</p>
-          <p>4. Jika Anda memiliki punggung kaki lebar, disarankan naikkan 1 nomor (*upsize*).</p>
+        <div class="p-4 rounded-2xl bg-gray-900 border border-gray-800 text-xs text-gray-400 space-y-1.5">
+          <p class="font-bold text-white">💡 Tips Pengukuran Mandiri:</p>
+          <p>1. Letakkan kaki di atas kertas HVS putih.</p>
+          <p>2. Buat garis di ujung jari terpanjang dan tumit terbelakang.</p>
+          <p>3. Ukur jarak kedua garis dengan penggaris (dalam cm).</p>
+          <p>4. Jika kaki lebar, disarankan naikkan 1 nomor (upsize).</p>
         </div>
 
-        <button id="size-guide-confirm-btn" type="button" class="w-full py-3 rounded-2xl bg-brand-orange text-white font-bold text-xs uppercase tracking-wider hover:bg-orange-600 transition-colors">
-          Saya Mengerti
+        <button id="size-guide-confirm-btn" type="button"
+          class="btn-primary w-full">
+          Saya Mengerti — Tutup Panduan
         </button>
       </div>
     </div>
   </div>
 
-  <!-- WISHLIST SIDE DRAWER -->
-  <div id="wishlist-drawer-overlay" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden transition-opacity duration-300">
-    <div id="wishlist-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-gray-900 border-l border-gray-800 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300">
-      <div class="p-5 border-b border-gray-800 flex items-center justify-between">
-        <div class="flex items-center space-x-2">
-          <span class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center font-bold text-sm shadow">
-            ❤️
-          </span>
+  <!-- ═══════════════════════════════════════════════════════
+       WISHLIST DRAWER
+  ═══════════════════════════════════════════════════════ -->
+  <div id="wishlist-drawer-overlay" class="drawer-backdrop fixed inset-0 z-50 hidden">
+    <div id="wishlist-drawer" class="drawer-panel">
+      <div class="p-5 border-b border-gray-800 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-8 h-8 rounded-xl bg-red-600 flex items-center justify-center text-sm shadow">❤️</div>
           <div>
-            <h3 class="text-base font-bold text-white">Sepatu Disukai (Wishlist)</h3>
-            <span id="wishlist-drawer-count" class="text-xs text-gray-400">0 produk</span>
+            <h3 class="text-sm font-bold text-white">Daftar Disukai</h3>
+            <span id="wishlist-drawer-count" class="text-xs text-gray-500">0 produk</span>
           </div>
         </div>
-        <button id="wishlist-drawer-close" type="button" class="p-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 focus:outline-none">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        <button id="wishlist-drawer-close" type="button" class="p-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-400 focus:outline-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
         </button>
       </div>
-
       <div id="wishlist-items-container" class="flex-grow overflow-y-auto p-5 space-y-4"></div>
-
       <div id="wishlist-empty-view" class="hidden flex-grow flex flex-col items-center justify-center p-6 text-center">
         <div class="w-16 h-16 rounded-full bg-gray-800 text-red-500 flex items-center justify-center mb-3">
-          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
         </div>
-        <h4 class="text-base font-bold text-white">Belum Ada Sepatu Disukai</h4>
-        <p class="text-xs text-gray-400 mt-1 max-w-xs">Tekan ikon hati pada sepatu favorit Anda untuk menyimpannya di sini.</p>
+        <h4 class="text-sm font-bold text-white">Belum Ada Sepatu Disukai</h4>
+        <p class="text-xs text-gray-500 mt-1 max-w-xs">Tekan ikon hati pada sepatu favorit Anda untuk menyimpannya di sini.</p>
       </div>
     </div>
   </div>
 
-  <!-- CART SIDE DRAWER (With Voucher Promo Code & WhatsApp Checkout) -->
-  <div id="cart-drawer-overlay" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden transition-opacity duration-300">
-    <div id="cart-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-gray-900 border-l border-gray-800 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300">
-      <!-- Drawer Header -->
-      <div class="p-5 border-b border-gray-800 flex items-center justify-between">
-        <div class="flex items-center space-x-2">
-          <span class="w-8 h-8 rounded-xl bg-brand-orange text-white flex items-center justify-center font-bold text-sm shadow">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-          </span>
+  <!-- ═══════════════════════════════════════════════════════
+       CART DRAWER
+  ═══════════════════════════════════════════════════════ -->
+  <div id="cart-drawer-overlay" class="drawer-backdrop fixed inset-0 z-50 hidden">
+    <div id="cart-drawer" class="drawer-panel">
+      <!-- Header -->
+      <div class="p-5 border-b border-gray-800 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-8 h-8 rounded-xl bg-brand-orange flex items-center justify-center shadow-orange">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+          </div>
           <div>
-            <h3 class="text-base font-bold text-white">Keranjang Belanja</h3>
-            <span id="cart-drawer-count" class="text-xs text-gray-400">0 item</span>
+            <h3 class="text-sm font-bold text-white">Keranjang Belanja</h3>
+            <span id="cart-drawer-count" class="text-xs text-gray-500">0 item</span>
           </div>
         </div>
-        <button id="cart-drawer-close" type="button" class="p-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 focus:outline-none" aria-label="Tutup Keranjang">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        <button id="cart-drawer-close" type="button" class="p-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-400 focus:outline-none" aria-label="Tutup Keranjang">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
         </button>
       </div>
 
-      <!-- Drawer Content (Items List) -->
+      <!-- Items -->
       <div id="cart-items-container" class="flex-grow overflow-y-auto p-5 space-y-4"></div>
 
-      <!-- Empty Cart Message -->
+      <!-- Empty -->
       <div id="cart-empty-view" class="hidden flex-grow flex flex-col items-center justify-center p-6 text-center">
-        <div class="w-16 h-16 rounded-full bg-gray-800 text-gray-500 flex items-center justify-center mb-3">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+        <div class="w-16 h-16 rounded-full bg-gray-800 text-gray-600 flex items-center justify-center mb-3">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
         </div>
-        <h4 class="text-base font-bold text-white">Keranjang Anda Kosong</h4>
-        <p class="text-xs text-gray-400 mt-1 max-w-xs">Jelajahi katalog dan temukan model sepatu impian Anda sekarang.</p>
-        <button id="cart-browse-btn" type="button" class="mt-4 px-6 py-2.5 rounded-2xl bg-brand-orange text-white text-xs font-bold uppercase tracking-wider hover:bg-orange-600 transition-colors">
+        <h4 class="text-sm font-bold text-white">Keranjang Anda Kosong</h4>
+        <p class="text-xs text-gray-500 mt-1 max-w-xs">Jelajahi katalog dan temukan model impian Anda.</p>
+        <button id="cart-browse-btn" type="button"
+          class="mt-4 px-6 py-2.5 rounded-xl bg-brand-orange text-white text-xs font-bold uppercase tracking-wider hover:bg-orange-600 transition-colors shadow-orange">
           Mulai Belanja
         </button>
       </div>
 
-      <!-- Drawer Footer & Voucher + Checkout -->
-      <div id="cart-footer-view" class="p-5 border-t border-gray-800 bg-gray-950 space-y-3">
-        <!-- Voucher Promo Input -->
+      <!-- Footer -->
+      <div id="cart-footer-view" class="p-5 border-t border-gray-800 bg-black space-y-3 flex-shrink-0">
+        <!-- Voucher -->
         <div class="flex items-center space-x-2">
-          <input id="voucher-input" type="text" placeholder="Kode Promo (Cth: OWEN10)" class="uppercase flex-grow px-3 py-2 bg-gray-900 border border-gray-800 rounded-xl text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange">
-          <button id="voucher-apply-btn" type="button" class="px-3.5 py-2 rounded-xl bg-gray-800 hover:bg-brand-orange text-white text-xs font-bold transition-colors focus:outline-none">
+          <input id="voucher-input" type="text" placeholder="Kode Promo (cth: OWEN10)"
+            class="uppercase flex-grow px-3 py-2 bg-gray-900 border border-gray-800 rounded-xl text-xs text-white placeholder-gray-600 focus:outline-none focus:border-brand-orange transition-all">
+          <button id="voucher-apply-btn" type="button"
+            class="px-3.5 py-2 rounded-xl bg-gray-800 hover:bg-brand-orange text-white text-xs font-bold transition-colors focus:outline-none">
             Pakai
           </button>
         </div>
         <div id="voucher-status-msg" class="text-xxs text-green-400 hidden font-semibold"></div>
 
-        <!-- Price Breakdown -->
+        <!-- Price Summary -->
         <div class="space-y-1.5 pt-1 text-xs">
-          <div class="flex items-center justify-between text-gray-400">
+          <div class="flex items-center justify-between text-gray-500">
             <span>Subtotal:</span>
-            <span id="cart-subtotal-price" class="text-white font-medium">Rp 0</span>
+            <span id="cart-subtotal-price" class="text-white font-semibold">Rp 0</span>
           </div>
           <div id="cart-discount-row" class="hidden flex items-center justify-between text-green-400">
             <span>Diskon Voucher:</span>
             <span id="cart-discount-value">- Rp 0</span>
           </div>
-          <div class="flex items-center justify-between text-sm pt-1 border-t border-gray-800">
+          <div class="flex items-center justify-between text-sm pt-1.5 border-t border-gray-800">
             <span class="text-gray-300 font-bold">Total Pembayaran:</span>
             <span id="cart-total-price" class="text-xl font-black text-brand-orange">Rp 0</span>
           </div>
         </div>
 
-        <!-- Optional Shipping Data Accordion -->
-        <details class="rounded-2xl bg-gray-900/90 border border-gray-800 p-3 text-xs">
+        <!-- Shipping Info Accordion -->
+        <details class="rounded-xl bg-gray-900 border border-gray-800 p-3 text-xs">
           <summary class="font-bold text-white cursor-pointer select-none flex items-center justify-between">
-            <span>Data Pengiriman Pembeli:</span>
+            <span>Data Pengiriman Pembeli</span>
             <span class="text-brand-orange text-xxs font-normal">Format WhatsApp Otomatis</span>
           </summary>
           <div class="mt-3 space-y-2 pt-2 border-t border-gray-800">
             <div>
-              <label for="checkout-name" class="block text-gray-400 text-xxs mb-1">Nama Penerima:</label>
-              <input id="checkout-name" type="text" placeholder="Cth: Budi Santoso" class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-xs focus:outline-none focus:border-brand-orange">
+              <label for="checkout-name" class="block text-gray-500 text-xxs mb-1">Nama Penerima:</label>
+              <input id="checkout-name" type="text" placeholder="Cth: Budi Santoso"
+                class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-xs focus:outline-none focus:border-brand-orange">
             </div>
             <div>
-              <label for="checkout-phone" class="block text-gray-400 text-xxs mb-1">Nomor WhatsApp:</label>
-              <input id="checkout-phone" type="tel" placeholder="Cth: 081234567890" class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-xs focus:outline-none focus:border-brand-orange">
+              <label for="checkout-phone" class="block text-gray-500 text-xxs mb-1">Nomor WhatsApp:</label>
+              <input id="checkout-phone" type="tel" placeholder="Cth: 081234567890"
+                class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-xs focus:outline-none focus:border-brand-orange">
             </div>
             <div>
-              <label for="checkout-address" class="block text-gray-400 text-xxs mb-1">Alamat Pengiriman:</label>
-              <textarea id="checkout-address" rows="2" placeholder="Nama Jalan, Nomor, Kelurahan, Kecamatan, Kota & Kode Pos" class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-xs focus:outline-none focus:border-brand-orange"></textarea>
+              <label for="checkout-address" class="block text-gray-500 text-xxs mb-1">Alamat Pengiriman:</label>
+              <textarea id="checkout-address" rows="2" placeholder="Jalan, RT/RW, Kelurahan, Kota &amp; Kode Pos"
+                class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-xs focus:outline-none focus:border-brand-orange"></textarea>
             </div>
             <div>
-              <label for="checkout-notes" class="block text-gray-400 text-xxs mb-1">Catatan Tambahan (Opsional):</label>
-              <input id="checkout-notes" type="text" placeholder="Cth: Double box packaging" class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-xs focus:outline-none focus:border-brand-orange">
+              <label for="checkout-notes" class="block text-gray-500 text-xxs mb-1">Catatan (Opsional):</label>
+              <input id="checkout-notes" type="text" placeholder="Cth: Double box packaging"
+                class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-xs focus:outline-none focus:border-brand-orange">
             </div>
           </div>
         </details>
 
         <!-- Checkout Buttons -->
         <div class="space-y-2 pt-1">
-          <button id="whatsapp-checkout-btn" type="button" class="w-full py-3.5 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm transition-all shadow-xl flex items-center justify-center space-x-2 focus:outline-none">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <button id="whatsapp-checkout-btn" type="button"
+            class="btn-wa w-full py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center space-x-2 focus:outline-none transition-all shadow-xl">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+            </svg>
             <span>Checkout via WhatsApp</span>
           </button>
           <div class="flex items-center justify-between">
-            <button id="clear-cart-btn" type="button" class="text-xs text-red-400 hover:text-red-300 focus:outline-none">
-              Kosongkan Keranjang
-            </button>
-            <span class="text-xxs text-gray-500">Transaksi Cepat &amp; Aman</span>
+            <button id="clear-cart-btn" type="button" class="text-xs text-red-500 hover:text-red-400 focus:outline-none">Kosongkan Keranjang</button>
+            <span class="text-xxs text-gray-600">Transaksi Cepat &amp; Aman</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION CONTAINER -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+  <!-- ═══════════════════════════════════════════════════════
+       TOAST CONTAINER
+  ═══════════════════════════════════════════════════════ -->
+  <div id="toast-container" class="fixed bottom-20 right-4 md:bottom-5 md:right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
 
-  <!-- JAVASCRIPT LOGIC (NO INLINE SCRIPTS, SAFE DOM METHODS) -->
+  <!-- JAVASCRIPT -->
   <script src="app.js"></script>
 </body>
 </html>
