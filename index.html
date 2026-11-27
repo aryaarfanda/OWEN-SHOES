@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://images.unsplash.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>OWEN SHOES – Premium Footwear Store | Step Into Your Style</title>
+  <meta name="description" content="Toko sepatu online modern dan premium untuk sneakers, running shoes, casual shoes, slip-on, dan formal shoes. Garansi original dan pesan mudah via WhatsApp.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-black text-xs text-gray-300 py-2 border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-1">
+      <p class="font-medium">
+        <span class="text-brand-orange font-bold">PROMO SPESIAL:</span> Gratis Ongkir Se-Jabodetabek &amp; Garansi Tukar Ukuran 7 Hari!
+      </p>
+      <div class="flex items-center space-x-4">
+        <span>Buka Setiap Hari: 09:00 - 21:00 WIB</span>
+        <span class="text-gray-600">|</span>
+        <a href="#kontak" class="hover:text-brand-orange transition-colors">Bantuan WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-brand-dark bg-opacity-95 backdrop-blur border-b border-gray-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center space-x-2 group focus:outline-none">
+          <span class="w-10 h-10 rounded-xl bg-brand-orange flex items-center justify-center font-black text-white text-xl tracking-tighter shadow-md group-hover:scale-105 transition-transform">
+            OS
+          </span>
+          <div class="flex flex-col">
+            <span class="text-xl sm:text-2xl font-black tracking-wider text-white">
+              OWEN<span class="text-brand-orange">SHOES</span>
+            </span>
+            <span class="text-xxs tracking-widest text-gray-400 uppercase -mt-1 font-semibold">Premium Footwear</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="nav-link font-medium text-sm hover:text-brand-orange transition-colors">Home</a>
+          <a href="#katalog" class="nav-link font-medium text-sm hover:text-brand-orange transition-colors">Katalog</a>
+          <a href="#kategori" class="nav-link font-medium text-sm hover:text-brand-orange transition-colors">Kategori</a>
+          <a href="#tentang" class="nav-link font-medium text-sm hover:text-brand-orange transition-colors">Tentang Kami</a>
+          <a href="#testimoni" class="nav-link font-medium text-sm hover:text-brand-orange transition-colors">Testimoni</a>
+          <a href="#kontak" class="nav-link font-medium text-sm hover:text-brand-orange transition-colors">Kontak</a>
+        </nav>
+
+        <!-- Right Action Icons -->
+        <div class="flex items-center space-x-4">
+          <!-- Quick Search Button -->
+          <a href="#katalog" class="p-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 transition-colors focus:outline-none" title="Cari Sepatu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </a>
+
+          <!-- Cart Button -->
+          <button id="open-cart-btn" type="button" class="relative p-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 transition-colors focus:outline-none" title="Keranjang Belanja">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            <span id="cart-counter-badge" class="absolute -top-1.5 -right-1.5 bg-brand-orange text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 focus:outline-none" aria-label="Toggle Navigation">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobile-nav" class="hidden md:hidden py-4 border-t border-gray-800 space-y-2">
+        <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 hover:text-brand-orange transition-colors">Home</a>
+        <a href="#katalog" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 hover:text-brand-orange transition-colors">Katalog Sepatu</a>
+        <a href="#kategori" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 hover:text-brand-orange transition-colors">Kategori</a>
+        <a href="#tentang" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 hover:text-brand-orange transition-colors">Tentang Kami</a>
+        <a href="#testimoni" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 hover:text-brand-orange transition-colors">Testimoni</a>
+        <a href="#kontak" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 hover:text-brand-orange transition-colors">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- HERO SECTION -->
+    <section id="home" class="relative overflow-hidden bg-brand-dark py-16 md:py-24 border-b border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Hero Text -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-gray-800 border border-gray-700 text-xs font-semibold text-brand-orange tracking-wide uppercase">
+              <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+              <span>Koleksi Eksklusif 2026</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+              STEP INTO <span class="text-brand-orange underline-accent">YOUR STYLE</span>
+            </h1>
+            <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              Eksplorasi pilihan sepatu premium pria dan wanita. Dari sneakers jalanan trendi, running shoes berdaya redam tinggi, hingga pantofel formal elegan untuk rasa percaya diri di setiap langkah Anda.
+            </p>
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="#katalog" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-orange text-white font-bold text-center tracking-wide hover:bg-orange-600 shadow-orange transition-all transform hover:-translate-y-0.5 focus:outline-none">
+                Belanja Sekarang
+              </a>
+              <a href="#kategori" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold text-center border border-gray-700 transition-colors">
+                Lihat Kategori
+              </a>
+            </div>
+
+            <!-- Value Highlights -->
+            <div class="pt-8 grid grid-cols-3 gap-4 border-t border-gray-800 text-left">
+              <div>
+                <p class="text-xl sm:text-2xl font-black text-white">100%</p>
+                <p class="text-xs text-gray-400 font-medium">Original Quality</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-black text-white">7 Hari</p>
+                <p class="text-xs text-gray-400 font-medium">Garansi Ukuran</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-black text-white">Fast</p>
+                <p class="text-xs text-gray-400 font-medium">WhatsApp Order</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image Card -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-orange-600 to-yellow-500 opacity-20 blur-xl"></div>
+              <div class="relative bg-gray-800 rounded-3xl overflow-hidden border border-gray-700 shadow-2xl group">
+                <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1200&q=85" alt="Owen Shoes Hero Edition" class="w-full h-80 sm:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-500" loading="eager">
+                <div class="p-6 bg-gray-900 border-t border-gray-800 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs font-semibold text-brand-orange uppercase tracking-wider">Top Featured Edition</span>
+                    <h2 class="text-lg font-bold text-white">Air Velocity Runner Pro</h2>
+                    <p class="text-sm text-gray-400">Bantalan responsif busa ganda</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-xs text-gray-500 line-through">Rp 1.499.000</span>
+                    <p class="text-lg font-black text-brand-orange">Rp 1.199.000</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION KATEGORI CEPAT -->
+    <section id="kategori" class="py-16 bg-gray-900 border-b border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Pilihan Gaya Anda</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Kategori Produk Unggulan</h2>
+          <p class="text-sm text-gray-400 mt-2">Pilih kategori yang sesuai dengan aktivitas harian, olahraga, maupun momen formal Anda.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <button type="button" class="category-card p-5 rounded-2xl bg-gray-800 border border-gray-700 hover:border-brand-orange transition-all text-center group focus:outline-none" data-cat="Sneakers">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-gray-700 group-hover:bg-brand-orange text-white flex items-center justify-center transition-colors mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            </div>
+            <h3 class="font-bold text-sm text-white group-hover:text-brand-orange transition-colors">Sneakers</h3>
+            <p class="text-xs text-gray-400 mt-0.5">Streetwear &amp; Santai</p>
+          </button>
+
+          <button type="button" class="category-card p-5 rounded-2xl bg-gray-800 border border-gray-700 hover:border-brand-orange transition-all text-center group focus:outline-none" data-cat="Running Shoes">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-gray-700 group-hover:bg-brand-orange text-white flex items-center justify-center transition-colors mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3 class="font-bold text-sm text-white group-hover:text-brand-orange transition-colors">Running</h3>
+            <p class="text-xs text-gray-400 mt-0.5">Performa &amp; Lari</p>
+          </button>
+
+          <button type="button" class="category-card p-5 rounded-2xl bg-gray-800 border border-gray-700 hover:border-brand-orange transition-all text-center group focus:outline-none" data-cat="Casual Shoes">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-gray-700 group-hover:bg-brand-orange text-white flex items-center justify-center transition-colors mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+            </div>
+            <h3 class="font-bold text-sm text-white group-hover:text-brand-orange transition-colors">Casual</h3>
+            <p class="text-xs text-gray-400 mt-0.5">Hangout &amp; Harian</p>
+          </button>
+
+          <button type="button" class="category-card p-5 rounded-2xl bg-gray-800 border border-gray-700 hover:border-brand-orange transition-all text-center group focus:outline-none" data-cat="Slip-On">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-gray-700 group-hover:bg-brand-orange text-white flex items-center justify-center transition-colors mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </div>
+            <h3 class="font-bold text-sm text-white group-hover:text-brand-orange transition-colors">Slip-On</h3>
+            <p class="text-xs text-gray-400 mt-0.5">Praktis &amp; Nyaman</p>
+          </button>
+
+          <button type="button" class="category-card p-5 rounded-2xl bg-gray-800 border border-gray-700 hover:border-brand-orange transition-all text-center group focus:outline-none col-span-2 md:col-span-1" data-cat="Formal Shoes">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-gray-700 group-hover:bg-brand-orange text-white flex items-center justify-center transition-colors mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            </div>
+            <h3 class="font-bold text-sm text-white group-hover:text-brand-orange transition-colors">Formal</h3>
+            <p class="text-xs text-gray-400 mt-0.5">Kerja &amp; Pesta</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHT TABS: UNGGULAN, TERBARU, TERLARIS -->
+    <section class="py-12 bg-gray-900 border-b border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-gray-800 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-white">Koleksi Terkurasi</h2>
+            <p class="text-xs sm:text-sm text-gray-400">Pilihan model sepatu paling diminati minggu ini</p>
+          </div>
+          <!-- Filter Tabs -->
+          <div class="inline-flex p-1 rounded-xl bg-gray-800 border border-gray-700 text-xs font-semibold">
+            <button id="tab-all" type="button" class="tab-btn px-4 py-2 rounded-lg bg-brand-orange text-white transition-colors" data-tag="all">Semua</button>
+            <button id="tab-featured" type="button" class="tab-btn px-4 py-2 rounded-lg text-gray-300 hover:text-white transition-colors" data-tag="Unggulan">Unggulan</button>
+            <button id="tab-new" type="button" class="tab-btn px-4 py-2 rounded-lg text-gray-300 hover:text-white transition-colors" data-tag="Terbaru">Terbaru</button>
+            <button id="tab-best" type="button" class="tab-btn px-4 py-2 rounded-lg text-gray-300 hover:text-white transition-colors" data-tag="Terlaris">Terlaris</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG UTAMA & FILTER SECTION -->
+    <section id="katalog" class="py-16 bg-brand-dark min-h-screen">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Controls Bar -->
+        <div class="bg-gray-800 p-5 rounded-2xl border border-gray-700 shadow-md mb-8">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <!-- Search Bar -->
+            <div class="md:col-span-5 relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+              </span>
+              <input id="search-input" type="text" placeholder="Cari nama sepatu (cth: Runner, Oxford, Slip-On)..." class="w-full pl-11 pr-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-colors">
+            </div>
+
+            <!-- Category Filter Dropdown -->
+            <div class="md:col-span-3">
+              <label for="category-select" class="sr-only">Filter Kategori</label>
+              <select id="category-select" class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm text-white focus:outline-none focus:border-brand-orange">
+                <option value="all">Semua Kategori</option>
+                <option value="Sneakers">Sneakers</option>
+                <option value="Running Shoes">Running Shoes</option>
+                <option value="Casual Shoes">Casual Shoes</option>
+                <option value="Slip-On">Slip-On</option>
+                <option value="Formal Shoes">Formal Shoes</option>
+              </select>
+            </div>
+
+            <!-- Price Range Dropdown -->
+            <div class="md:col-span-2">
+              <label for="price-range-select" class="sr-only">Rentang Harga</label>
+              <select id="price-range-select" class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm text-white focus:outline-none focus:border-brand-orange">
+                <option value="all">Semua Harga</option>
+                <option value="under-800">&lt; Rp 800.000</option>
+                <option value="800-1200">Rp 800rb - 1.2jt</option>
+                <option value="above-1200">&gt; Rp 1.200.000</option>
+              </select>
+            </div>
+
+            <!-- Sort By -->
+            <div class="md:col-span-2">
+              <label for="sort-select" class="sr-only">Urutkan</label>
+              <select id="sort-select" class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm text-white focus:outline-none focus:border-brand-orange">
+                <option value="default">Urutan Standar</option>
+                <option value="price-low">Harga: Termurah</option>
+                <option value="price-high">Harga: Termahal</option>
+                <option value="name-az">Nama A - Z</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Filter Information -->
+          <div class="mt-4 pt-3 border-t border-gray-700 flex flex-wrap items-center justify-between text-xs text-gray-400 gap-2">
+            <div>
+              Menampilkan: <span id="product-count" class="font-bold text-white">0</span> produk
+            </div>
+            <button id="reset-filter-btn" type="button" class="text-brand-orange hover:underline focus:outline-none font-medium">
+              Reset Semua Filter
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Grid Container (Populated via JS using textContent for security) -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Empty State Container -->
+        <div id="empty-state" class="hidden py-16 text-center">
+          <div class="w-20 h-20 mx-auto rounded-full bg-gray-800 text-gray-500 flex items-center justify-center mb-4">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Produk Tidak Ditemukan</h3>
+          <p class="text-sm text-gray-400 mt-1 max-w-sm mx-auto">Tidak ada sepatu yang cocok dengan kriteria pencarian dan filter Anda saat ini.</p>
+          <button id="empty-reset-btn" type="button" class="mt-4 px-6 py-2.5 rounded-xl bg-brand-orange text-white text-xs font-bold uppercase tracking-wider hover:bg-orange-600 transition-colors">
+            Lihat Semua Koleksi
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG KAMI SECTION -->
+    <section id="tentang" class="py-16 bg-gray-900 border-t border-b border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Dedikasi Kualitas</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+              Kisah di Balik <span class="text-brand-orange">OWEN SHOES</span>
+            </h2>
+            <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+              Berdiri dengan visi sederhana: menghadirkan alas kaki yang memadukan keindahan siluet kontemporer dengan kenyamanan ortopedi harian. Kami percaya bahwa setiap langkah Anda mencerminkan karakter dan ambisi hidup Anda.
+            </p>
+            <p class="text-gray-400 leading-relaxed text-sm">
+              Setiap pasang sepatu OWEN SHOES melewati kurasi material kulit premium, sol busa peredam getaran, serta jahitan ganda berkekuatan tinggi. Kami menjamin keaslian 100% dan kemudahan berbelanja tanpa ribet melalui pemesanan langsung ke konsultan WhatsApp kami.
+            </p>
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-xl bg-gray-800 border border-gray-700">
+                <h3 class="font-bold text-white text-sm">Ergonomis &amp; Nyaman</h3>
+                <p class="text-xs text-gray-400 mt-1">Insole busa ganda mencegah pegal saat dipakai beraktivitas seharian.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-800 border border-gray-700">
+                <h3 class="font-bold text-white text-sm">Garansi Tukar Ukuran</h3>
+                <p class="text-xs text-gray-400 mt-1">Ukuran kurang pas? Kami ganti gratis dalam tempo 7 hari kerja.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-4">
+                <div class="rounded-2xl overflow-hidden shadow-lg border border-gray-800">
+                  <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80" alt="Detail Jahitan Sepatu" class="w-full h-48 sm:h-60 object-cover" loading="lazy">
+                </div>
+                <div class="p-5 rounded-2xl bg-gray-800 border border-gray-700 text-center">
+                  <p class="text-3xl font-black text-brand-orange">15.000+</p>
+                  <p class="text-xs text-gray-400 font-semibold mt-1">Pasang Sepatu Terkirim</p>
+                </div>
+              </div>
+              <div class="space-y-4 pt-8">
+                <div class="p-5 rounded-2xl bg-gray-800 border border-gray-700 text-center">
+                  <p class="text-3xl font-black text-brand-orange">99.4%</p>
+                  <p class="text-xs text-gray-400 font-semibold mt-1">Tingkat Kepuasan Pembeli</p>
+                </div>
+                <div class="rounded-2xl overflow-hidden shadow-lg border border-gray-800">
+                  <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=700&q=80" alt="Material Sol Premium" class="w-full h-48 sm:h-60 object-cover" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONI PELANGGAN -->
+    <section id="testimoni" class="py-16 bg-brand-dark border-b border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Ulasan Nyata</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Apa Kata Pelanggan Kami?</h2>
+          <p class="text-sm text-gray-400 mt-2">Dengarkan pengalaman pelanggan setia yang telah merasakan kenyamanan dan kualitas OWEN SHOES.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div class="p-6 rounded-2xl bg-gray-800 border border-gray-700 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center text-yellow-400 space-x-1 mb-3">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="text-sm text-gray-300 italic leading-relaxed">
+                "Air Velocity Runner-nya luar biasa empuk! Dipakai maraton 10K kaki nggak lecet sama sekali. Respon CS WhatsApp sangat sigap dan pengiriman ke Surabaya cuma 2 hari."
+              </p>
+            </div>
+            <div class="mt-6 flex items-center space-x-3 pt-4 border-t border-gray-700">
+              <div class="w-10 h-10 rounded-full bg-brand-orange text-white font-bold flex items-center justify-center text-sm">
+                RA
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Rizky Ananda</h4>
+                <p class="text-xs text-gray-400">Pelari Komunitas • Jakarta</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-6 rounded-2xl bg-gray-800 border border-gray-700 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center text-yellow-400 space-x-1 mb-3">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="text-sm text-gray-300 italic leading-relaxed">
+                "Oxford Royale Leather-nya cakep parah! Kulit aslinya wangi, jahitan rapi, dan dipakai saat meeting kantor kelihatan mewah banget. Worth every rupiah!"
+              </p>
+            </div>
+            <div class="mt-6 flex items-center space-x-3 pt-4 border-t border-gray-700">
+              <div class="w-10 h-10 rounded-full bg-gray-700 text-white font-bold flex items-center justify-center text-sm">
+                DS
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Dimas Setiawan</h4>
+                <p class="text-xs text-gray-400">Marketing Director • Bandung</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-6 rounded-2xl bg-gray-800 border border-gray-700 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center text-yellow-400 space-x-1 mb-3">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="text-sm text-gray-300 italic leading-relaxed">
+                "Awalnya ragu pilih ukuran 39 atau 40, tapi admin di WA ngasih panduan size chart presisi banget. Pas sampai ukurannya pas di kaki. Slip-on nya ringan banget!"
+              </p>
+            </div>
+            <div class="mt-6 flex items-center space-x-3 pt-4 border-t border-gray-700">
+              <div class="w-10 h-10 rounded-full bg-brand-orange text-white font-bold flex items-center justify-center text-sm">
+                CL
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Clara Lestari</h4>
+                <p class="text-xs text-gray-400">Content Creator • Yogyakarta</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION WHATSAPP -->
+    <section class="py-12 bg-gradient-to-r from-gray-900 via-black to-gray-900 border-b border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-2xl sm:text-3xl font-black text-white">Butuh Konsultasi Ukuran atau Model?</h2>
+        <p class="text-sm sm:text-base text-gray-300 max-w-xl mx-auto mt-2">
+          Tim konsultan sepatu kami siap membantu Anda memilih model dan ukuran kaki yang paling pas secara langsung via WhatsApp.
+        </p>
+        <div class="mt-6">
+          <a id="cta-direct-wa" href="https://wa.me/6281234567890?text=Halo%20Admin%20OWEN%20SHOES%2C%20saya%20ingin%20konsultasi%20pilihan%20sepatu%20yang%20cocok%20untuk%20saya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 px-8 py-3.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm shadow-lg transition-transform transform hover:scale-105">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>Konsultasi Ukuran via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="kontak" class="bg-black text-gray-400 border-t border-gray-800 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+        <!-- Col 1: Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center space-x-2">
+            <span class="w-9 h-9 rounded-xl bg-brand-orange flex items-center justify-center font-black text-white text-lg">
+              OS
+            </span>
+            <span class="text-xl font-black tracking-wider text-white">
+              OWEN<span class="text-brand-orange">SHOES</span>
+            </span>
+          </div>
+          <p class="text-sm text-gray-400 max-w-sm leading-relaxed">
+            OWEN SHOES adalah destinasi resmi belanja sepatu premium pria dan wanita. Kualitas original bergaransi, material terpilih, dan transaksi praktis via WhatsApp terverifikasi.
+          </p>
+          <div class="flex items-center space-x-3 pt-2">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-gray-800 hover:bg-brand-orange text-gray-300 hover:text-white flex items-center justify-center transition-colors" title="Instagram">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-gray-800 hover:bg-green-600 text-gray-300 hover:text-white flex items-center justify-center transition-colors" title="WhatsApp CS">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Kategori Nav -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">Kategori</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#katalog" class="footer-filter-link hover:text-brand-orange transition-colors" data-cat="Sneakers">Sneakers</a></li>
+            <li><a href="#katalog" class="footer-filter-link hover:text-brand-orange transition-colors" data-cat="Running Shoes">Running Shoes</a></li>
+            <li><a href="#katalog" class="footer-filter-link hover:text-brand-orange transition-colors" data-cat="Casual Shoes">Casual Shoes</a></li>
+            <li><a href="#katalog" class="footer-filter-link hover:text-brand-orange transition-colors" data-cat="Slip-On">Slip-On</a></li>
+            <li><a href="#katalog" class="footer-filter-link hover:text-brand-orange transition-colors" data-cat="Formal Shoes">Formal Shoes</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Informasi Toko -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">Jam Operasional</h4>
+          <div class="space-y-2 text-sm text-gray-400">
+            <p><strong class="text-white">Senin – Jumat:</strong><br>09:00 – 21:00 WIB</p>
+            <p><strong class="text-white">Sabtu – Minggu:</strong><br>09:00 – 20:00 WIB</p>
+            <p class="text-xs text-brand-orange font-semibold pt-1">Layanan WhatsApp 24 Jam</p>
+          </div>
+        </div>
+
+        <!-- Col 4: Alamat & Kontak -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">Lokasi Butik</h4>
+          <div class="space-y-2 text-sm text-gray-400">
+            <p class="leading-relaxed">
+              Jl. Senopati Raya No. 88, Kebayoran Baru, Jakarta Selatan, DKI Jakarta 12190
+            </p>
+            <p class="pt-1">
+              <strong class="text-white">WhatsApp:</strong><br>
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="hover:text-brand-orange transition-colors">+62 812-3456-7890</a>
+            </p>
+            <p>
+              <strong class="text-white">Email:</strong><br>
+              <a href="mailto:support@owenshoes.com" class="hover:text-brand-orange transition-colors">support@owenshoes.com</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Payment Badges -->
+      <div class="pt-8 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between text-xs text-gray-400 gap-4">
+        <p>&copy; 2026 OWEN SHOES. Seluruh hak cipta dilindungi undang-undang.</p>
+        <div class="flex items-center space-x-3 text-xxs font-semibold uppercase tracking-wider">
+          <span class="px-2.5 py-1 rounded bg-gray-800 border border-gray-700 text-gray-300">BCA</span>
+          <span class="px-2.5 py-1 rounded bg-gray-800 border border-gray-700 text-gray-300">Mandiri</span>
+          <span class="px-2.5 py-1 rounded bg-gray-800 border border-gray-700 text-gray-300">BRI</span>
+          <span class="px-2.5 py-1 rounded bg-gray-800 border border-gray-700 text-gray-300">QRIS</span>
+          <span class="px-2.5 py-1 rounded bg-gray-800 border border-gray-700 text-brand-orange">COD Available</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200">
+    <div class="relative bg-gray-900 border border-gray-700 rounded-3xl max-w-2xl w-full max-h-screen overflow-y-auto shadow-2xl p-6 sm:p-8">
+      <!-- Close Button -->
+      <button id="modal-close-btn" type="button" class="absolute top-4 right-4 p-2 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white transition-colors focus:outline-none" aria-label="Tutup Detail">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+        <!-- Photo Container -->
+        <div class="rounded-2xl overflow-hidden bg-gray-800 border border-gray-700 aspect-w-1 aspect-h-1">
+          <img id="modal-image" src="" alt="Detail Sepatu" class="w-full h-64 sm:h-80 object-cover object-center">
+        </div>
+
+        <!-- Details -->
+        <div class="space-y-4">
+          <div class="flex items-center space-x-2">
+            <span id="modal-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-orange text-white"></span>
+            <span id="modal-category" class="text-xs font-medium text-gray-400 uppercase tracking-wider"></span>
+          </div>
+
+          <h2 id="modal-title" class="text-xl sm:text-2xl font-black text-white"></h2>
+
+          <div class="flex items-baseline space-x-3">
+            <span id="modal-discount-price" class="text-2xl font-black text-brand-orange"></span>
+            <span id="modal-original-price" class="text-sm text-gray-500 line-through"></span>
+          </div>
+
+          <p id="modal-description" class="text-xs sm:text-sm text-gray-300 leading-relaxed"></p>
+
+          <!-- Stock Indicator -->
+          <div class="flex items-center space-x-2 text-xs">
+            <span class="w-2 h-2 rounded-full bg-green-500"></span>
+            <span class="text-gray-300">Stok Tersedia: <strong id="modal-stock" class="text-white"></strong> pasang</span>
+          </div>
+
+          <!-- Color Selector -->
+          <div>
+            <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-1.5">Pilihan Warna:</label>
+            <div id="modal-colors-container" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Size Selector (38 - 45) -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold text-gray-300 uppercase tracking-wider">Pilih Ukuran (EU):</label>
+              <span class="text-xxs text-gray-400">Standar Ukuran Indonesia</span>
+            </div>
+            <div id="modal-sizes-container" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5"></div>
+          </div>
+
+          <!-- Quantity Selector -->
+          <div class="flex items-center justify-between pt-2 border-t border-gray-800">
+            <span class="text-xs font-bold text-gray-300 uppercase tracking-wider">Jumlah:</span>
+            <div class="inline-flex items-center rounded-xl bg-gray-800 border border-gray-700">
+              <button id="modal-qty-minus" type="button" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white focus:outline-none font-bold">-</button>
+              <span id="modal-qty-value" class="w-10 text-center font-bold text-sm text-white">1</span>
+              <button id="modal-qty-plus" type="button" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white focus:outline-none font-bold">+</button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 space-y-2">
+            <button id="modal-add-cart-btn" type="button" class="w-full py-3.5 rounded-xl bg-brand-orange text-white font-bold text-sm hover:bg-orange-600 transition-colors shadow-md flex items-center justify-center space-x-2 focus:outline-none">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+              <span>Tambah ke Keranjang</span>
+            </button>
+            <button id="modal-instant-wa-btn" type="button" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold text-xs transition-colors flex items-center justify-center space-x-2 focus:outline-none">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+              <span>Pesan Langsung via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART SIDE DRAWER -->
+  <div id="cart-drawer-overlay" class="fixed inset-0 z-50 bg-black bg-opacity-75 backdrop-blur-sm hidden transition-opacity duration-300">
+    <div id="cart-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-gray-900 border-l border-gray-800 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-gray-800 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="w-8 h-8 rounded-lg bg-brand-orange text-white flex items-center justify-center font-bold text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          </span>
+          <div>
+            <h3 class="text-base font-bold text-white">Keranjang Belanja</h3>
+            <span id="cart-drawer-count" class="text-xs text-gray-400">0 item</span>
+          </div>
+        </div>
+        <button id="cart-drawer-close" type="button" class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 focus:outline-none" aria-label="Tutup Keranjang">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Content (Items List) -->
+      <div id="cart-items-container" class="flex-grow overflow-y-auto p-5 space-y-4">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Empty Cart Message -->
+      <div id="cart-empty-view" class="hidden flex-grow flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-16 h-16 rounded-full bg-gray-800 text-gray-500 flex items-center justify-center mb-3">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+        </div>
+        <h4 class="text-base font-bold text-white">Keranjang Anda Kosong</h4>
+        <p class="text-xs text-gray-400 mt-1 max-w-xs">Jelajahi katalog dan temukan model sepatu impian Anda sekarang.</p>
+        <button id="cart-browse-btn" type="button" class="mt-4 px-6 py-2.5 rounded-xl bg-brand-orange text-white text-xs font-bold uppercase tracking-wider hover:bg-orange-600 transition-colors">
+          Mulai Belanja
+        </button>
+      </div>
+
+      <!-- Drawer Footer & WhatsApp Checkout Form -->
+      <div id="cart-footer-view" class="p-5 border-t border-gray-800 bg-gray-950 space-y-4">
+        <!-- Subtotal -->
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-gray-400">Total Pembayaran:</span>
+          <span id="cart-total-price" class="text-xl font-black text-brand-orange">Rp 0</span>
+        </div>
+
+        <!-- Checkout Form Toggle Accordion -->
+        <details class="rounded-xl bg-gray-900 border border-gray-800 p-3 text-xs">
+          <summary class="font-bold text-white cursor-pointer select-none flex items-center justify-between">
+            <span>Data Pengiriman (Opsional):</span>
+            <span class="text-brand-orange text-xxs font-normal">Isi untuk format WA otomatis</span>
+          </summary>
+          <div class="mt-3 space-y-2 pt-2 border-t border-gray-800">
+            <div>
+              <label for="checkout-name" class="block text-gray-400 text-xxs mb-1">Nama Penerima:</label>
+              <input id="checkout-name" type="text" placeholder="Cth: Budi Santoso" class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-lg text-white text-xs focus:outline-none focus:border-brand-orange">
+            </div>
+            <div>
+              <label for="checkout-phone" class="block text-gray-400 text-xxs mb-1">Nomor WhatsApp Anda:</label>
+              <input id="checkout-phone" type="tel" placeholder="Cth: 081234567890" class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-lg text-white text-xs focus:outline-none focus:border-brand-orange">
+            </div>
+            <div>
+              <label for="checkout-address" class="block text-gray-400 text-xxs mb-1">Alamat Lengkap Pengiriman:</label>
+              <textarea id="checkout-address" rows="2" placeholder="Nama Jalan, No Rumah, Kelurahan, Kecamatan, Kota & Kode Pos" class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-lg text-white text-xs focus:outline-none focus:border-brand-orange"></textarea>
+            </div>
+            <div>
+              <label for="checkout-notes" class="block text-gray-400 text-xxs mb-1">Catatan Tambahan (Opsional):</label>
+              <input id="checkout-notes" type="text" placeholder="Cth: Double box packaging" class="w-full px-3 py-1.5 bg-gray-800 border border-gray-700 rounded-lg text-white text-xs focus:outline-none focus:border-brand-orange">
+            </div>
+          </div>
+        </details>
+
+        <!-- Checkout Buttons -->
+        <div class="space-y-2">
+          <button id="whatsapp-checkout-btn" type="button" class="w-full py-3.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm transition-colors shadow-lg flex items-center justify-center space-x-2 focus:outline-none">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+            <span>Checkout via WhatsApp</span>
+          </button>
+          <div class="flex items-center justify-between">
+            <button id="clear-cart-btn" type="button" class="text-xs text-red-400 hover:text-red-300 focus:outline-none">
+              Kosongkan Keranjang
+            </button>
+            <span class="text-xxs text-gray-500">Transaksi Aman &amp; Cepat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+  <!-- JAVASCRIPT LOGIC (NO INLINE CODE, CLEAN DOM MANIPULATION) -->
+  <script src="app.js"></script>
+</body>
+</html>
