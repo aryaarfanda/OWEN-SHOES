@@ -1,6 +1,6 @@
 /**
  * OWEN SHOES - Premium Footwear Store
- * Script Logika Interaktif & Keamanan Anti-XSS
+ * Script Logika Interaktif & Keamanan Anti-XSS (Modern Edition)
  */
 
 (function () {
@@ -143,6 +143,7 @@
   // --- STATE MANAJEMEN ---
   const WHATSAPP_NUMBER = '6281234567890';
   const CART_STORAGE_KEY = 'owen_shoes_cart_v1';
+  const WISHLIST_STORAGE_KEY = 'owen_shoes_wishlist_v1';
 
   let currentCategory = 'all';
   let currentPriceRange = 'all';
@@ -150,57 +151,14 @@
   let currentSearchQuery = '';
   let currentSort = 'default';
 
+  let appliedVoucher = null; // { code: 'OWEN10', type: 'percent', value: 10 } or { code: 'GRATISONGKIR', type: 'nominal', value: 30000 }
+
   let activeModalProduct = null;
   let modalSelectedColor = '';
   let modalSelectedSize = null;
   let modalSelectedQty = 1;
 
-  // --- FORMATTER MATA UANG RUPIAH & HELPER AMAN ---
-  const ALL_SIZES = [38, 39, 40, 41, 42, 43, 44, 45];
-  const FALLBACK_SHOE_SVG =
-    'data:image/svg+xml;charset=UTF-8,' +
-    encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">' +
-        '<rect width="600" height="450" fill="#111827"/>' +
-        '<text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#FF6B00" font-family="sans-serif" font-size="24" font-weight="bold">OWEN SHOES</text>' +
-        '<text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#9CA3AF" font-family="sans-serif" font-size="14">Premium Footwear</text>' +
-      '</svg>'
-    );
-
-  function createSvgIcon(paths, className) {
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('class', className);
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('aria-hidden', 'true');
-    paths.forEach((d) => {
-      const path = document.createElementNS(svgNS, 'path');
-      path.setAttribute('stroke-linecap', 'round');
-      path.setAttribute('stroke-linejoin', 'round');
-      path.setAttribute('stroke-width', '2');
-      path.setAttribute('d', d);
-      svg.appendChild(path);
-    });
-    return svg;
-  }
-
-  function attachImageFallback(img) {
-    img.addEventListener('error', () => {
-      if (img.dataset.fallbackApplied === '1') return;
-      img.dataset.fallbackApplied = '1';
-      img.src = FALLBACK_SHOE_SVG;
-    });
-  }
-
-  function sanitizeTextInput(value, maxLength) {
-    return String(value || '')
-      .replace(/[\u0000-\u001F\u007F]/g, ' ')
-      .trim()
-      .slice(0, maxLength);
-  }
-
+  // --- FORMATTER RUPIAH ---
   function formatRupiah(number) {
     return new Intl.NumberFormat('id-ID', {
       style: 'currency',
@@ -216,7 +174,7 @@
     if (!container) return;
 
     const toast = document.createElement('div');
-    toast.className = 'toast-item max-w-sm px-4 py-3 rounded-xl shadow-xl flex items-center space-x-3 text-xs font-semibold text-white border';
+    toast.className = 'toast-item max-w-sm px-4 py-3 rounded-2xl shadow-2xl flex items-center space-x-3 text-xs font-bold text-white border glass-panel';
 
     if (type === 'success') {
       toast.classList.add('bg-green-600', 'border-green-500');
@@ -242,43 +200,118 @@
     }, 2800);
   }
 
-  // --- PENYIMPANAN LOCALSTORAGE KERANJANG BELANJA ---
+  // --- LOCALSTORAGE WISHLIST (DISUKAI) ---
+  function getWishlist() {
+    try {
+      const data = localStorage.getItem(WISHLIST_STORAGE_KEY);
+      return data ? JSON.parse(data) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveWishlist(list) {
+    try {
+      localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(list));
+      updateWishlistUI();
+    } catch (e) {
+      showToast('Gagal menyimpan daftar disukai.', 'error');
+    }
+  }
+
+  function toggleWishlist(productId) {
+    const list = getWishlist();
+    const index = list.indexOf(productId);
+    const prod = PRODUCTS.find(p => p.id === productId);
+    const prodName = prod ? prod.name : 'Produk';
+
+    if (index > -1) {
+      list.splice(index, 1);
+      saveWishlist(list);
+      showToast('"' + prodName + '" dihapus dari Disukai.', 'info');
+    } else {
+      list.push(productId);
+      saveWishlist(list);
+      showToast('"' + prodName + '" ditambahkan ke Disukai!', 'success');
+    }
+    filterProducts(); // update heart icons on catalog
+  }
+
+  function updateWishlistUI() {
+    const list = getWishlist();
+    const countBadge = document.getElementById('wishlist-counter-badge');
+    const drawerCount = document.getElementById('wishlist-drawer-count');
+    const container = document.getElementById('wishlist-items-container');
+    const emptyView = document.getElementById('wishlist-empty-view');
+
+    if (countBadge) countBadge.textContent = String(list.length);
+    if (drawerCount) drawerCount.textContent = list.length + ' produk';
+
+    if (!container) return;
+    while (container.firstChild) {
+      container.removeChild(container.firstChild);
+    }
+
+    if (list.length === 0) {
+      if (emptyView) emptyView.classList.remove('hidden');
+      return;
+    }
+
+    if (emptyView) emptyView.classList.add('hidden');
+
+    list.forEach(id => {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+
+      const itemEl = document.createElement('div');
+      itemEl.className = 'p-3 rounded-2xl bg-gray-900 border border-gray-800 flex items-center space-x-3';
+
+      const img = document.createElement('img');
+      img.src = product.image;
+      img.alt = product.name;
+      img.className = 'w-16 h-16 rounded-xl object-cover flex-shrink-0 cursor-pointer';
+      img.addEventListener('click', () => {
+        closeWishlistDrawer();
+        openProductModal(product);
+      });
+      itemEl.appendChild(img);
+
+      const infoDiv = document.createElement('div');
+      infoDiv.className = 'flex-grow min-w-0';
+
+      const title = document.createElement('h4');
+      title.className = 'text-xs font-bold text-white truncate cursor-pointer hover:text-brand-orange';
+      title.textContent = product.name;
+      title.addEventListener('click', () => {
+        closeWishlistDrawer();
+        openProductModal(product);
+      });
+      infoDiv.appendChild(title);
+
+      const price = document.createElement('p');
+      price.className = 'text-xs font-black text-brand-orange mt-0.5';
+      price.textContent = formatRupiah(product.discountPrice);
+      infoDiv.appendChild(price);
+
+      itemEl.appendChild(infoDiv);
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'text-gray-400 hover:text-red-500 p-2 focus:outline-none';
+      delBtn.setAttribute('aria-label', 'Hapus dari Disukai');
+      delBtn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>';
+      delBtn.addEventListener('click', () => toggleWishlist(product.id));
+      itemEl.appendChild(delBtn);
+
+      container.appendChild(itemEl);
+    });
+  }
+
+  // --- LOCALSTORAGE KERANJANG BELANJA ---
   function getCart() {
     try {
       const data = localStorage.getItem(CART_STORAGE_KEY);
-      if (!data) return [];
-      const parsed = JSON.parse(data);
-      if (!Array.isArray(parsed)) return [];
-
-      // Validasi skema & sinkronisasi harga/stok dari katalog resmi
-      return parsed.reduce((acc, item) => {
-        if (!item || typeof item.id !== 'string') return acc;
-        const product = PRODUCTS.find(p => p.id === item.id);
-        if (!product) return acc;
-
-        const size = Number(item.size);
-        const color = typeof item.color === 'string' && product.colors.includes(item.color)
-          ? item.color
-          : product.colors[0];
-        const qty = Number.isInteger(item.quantity)
-          ? Math.max(1, Math.min(item.quantity, product.stock))
-          : 1;
-
-        if (!product.sizes.includes(size)) return acc;
-
-        acc.push({
-          id: product.id,
-          name: product.name,
-          category: product.category,
-          price: product.discountPrice,
-          image: product.image,
-          color: color,
-          size: size,
-          quantity: qty,
-          stock: product.stock
-        });
-        return acc;
-      }, []);
+      return data ? JSON.parse(data) : [];
     } catch (e) {
       return [];
     }
@@ -371,29 +404,92 @@
     showToast('Keranjang berhasil dikosongkan.', 'info');
   }
 
+  // --- VOUCHER DISKON SISTEM ---
+  function applyVoucherCode(code) {
+    const trimmed = code.toUpperCase().trim();
+    const statusMsg = document.getElementById('voucher-status-msg');
+
+    if (!trimmed) {
+      appliedVoucher = null;
+      if (statusMsg) statusMsg.classList.add('hidden');
+      updateCartUI();
+      return;
+    }
+
+    if (trimmed === 'OWEN10') {
+      appliedVoucher = { code: 'OWEN10', type: 'percent', value: 10 };
+      if (statusMsg) {
+        statusMsg.textContent = '✓ Voucher OWEN10 aktif: Diskon 10%!';
+        statusMsg.classList.remove('hidden');
+      }
+      showToast('Voucher diskon 10% berhasil digunakan!', 'success');
+    } else if (trimmed === 'GRATISONGKIR') {
+      appliedVoucher = { code: 'GRATISONGKIR', type: 'nominal', value: 30000 };
+      if (statusMsg) {
+        statusMsg.textContent = '✓ Voucher GRATISONGKIR aktif: Potongan Rp 30.000!';
+        statusMsg.classList.remove('hidden');
+      }
+      showToast('Voucher subsidi ongkir berhasil digunakan!', 'success');
+    } else {
+      appliedVoucher = null;
+      if (statusMsg) {
+        statusMsg.textContent = '✗ Kode voucher tidak valid atau kedaluwarsa.';
+        statusMsg.classList.remove('hidden');
+        statusMsg.className = 'text-xxs text-red-400 font-semibold';
+      }
+      showToast('Kode voucher tidak ditemukan.', 'error');
+    }
+    updateCartUI();
+  }
+
   // --- PEMBARUAN TAMPILAN KERANJANG (CART UI) ---
   function updateCartUI() {
     const cart = getCart();
     const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
-    // Update Counter Badges
+    let discountAmount = 0;
+    if (appliedVoucher && subtotal > 0) {
+      if (appliedVoucher.type === 'percent') {
+        discountAmount = Math.round(subtotal * (appliedVoucher.value / 100));
+      } else if (appliedVoucher.type === 'nominal') {
+        discountAmount = Math.min(appliedVoucher.value, subtotal);
+      }
+    }
+    const finalTotal = Math.max(0, subtotal - discountAmount);
+
+    // Badges Update
     const badge = document.getElementById('cart-counter-badge');
     if (badge) badge.textContent = String(totalCount);
+
+    const mobileBadge = document.getElementById('mobile-dock-badge');
+    if (mobileBadge) mobileBadge.textContent = String(totalCount);
 
     const drawerCount = document.getElementById('cart-drawer-count');
     if (drawerCount) drawerCount.textContent = totalCount + ' item';
 
-    const totalPriceEl = document.getElementById('cart-total-price');
-    if (totalPriceEl) totalPriceEl.textContent = formatRupiah(totalPrice);
+    const subtotalEl = document.getElementById('cart-subtotal-price');
+    if (subtotalEl) subtotalEl.textContent = formatRupiah(subtotal);
 
-    // Render Items
+    const discountRow = document.getElementById('cart-discount-row');
+    const discountValEl = document.getElementById('cart-discount-value');
+    if (discountRow && discountValEl) {
+      if (discountAmount > 0) {
+        discountRow.classList.remove('hidden');
+        discountValEl.textContent = '- ' + formatRupiah(discountAmount);
+      } else {
+        discountRow.classList.add('hidden');
+      }
+    }
+
+    const totalPriceEl = document.getElementById('cart-total-price');
+    if (totalPriceEl) totalPriceEl.textContent = formatRupiah(finalTotal);
+
     const container = document.getElementById('cart-items-container');
     const emptyView = document.getElementById('cart-empty-view');
     const footerView = document.getElementById('cart-footer-view');
 
     if (!container) return;
-
     while (container.firstChild) {
       container.removeChild(container.firstChild);
     }
@@ -409,17 +505,14 @@
 
     cart.forEach((item, index) => {
       const itemEl = document.createElement('div');
-      itemEl.className = 'p-3 rounded-xl bg-gray-800 border border-gray-700 flex items-center space-x-3';
+      itemEl.className = 'p-3 rounded-2xl bg-gray-900 border border-gray-800 flex items-center space-x-3';
 
-      // Gambar
       const img = document.createElement('img');
       img.src = item.image;
       img.alt = item.name;
-      img.className = 'w-16 h-16 rounded-lg object-cover flex-shrink-0';
-      attachImageFallback(img);
+      img.className = 'w-16 h-16 rounded-xl object-cover flex-shrink-0';
       itemEl.appendChild(img);
 
-      // Detail
       const infoDiv = document.createElement('div');
       infoDiv.className = 'flex-grow min-w-0';
 
@@ -440,7 +533,6 @@
 
       itemEl.appendChild(infoDiv);
 
-      // Kontrol Jumlah (+/-)
       const controlsDiv = document.createElement('div');
       controlsDiv.className = 'flex flex-col items-end space-y-1';
 
@@ -448,17 +540,12 @@
       deleteBtn.type = 'button';
       deleteBtn.className = 'text-gray-400 hover:text-red-400 p-1 focus:outline-none';
       deleteBtn.setAttribute('aria-label', 'Hapus Produk');
-      deleteBtn.appendChild(
-        createSvgIcon(
-          ['M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16'],
-          'w-4 h-4'
-        )
-      );
+      deleteBtn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>';
       deleteBtn.addEventListener('click', () => removeCartItem(index));
       controlsDiv.appendChild(deleteBtn);
 
       const qtyGroup = document.createElement('div');
-      qtyGroup.className = 'inline-flex items-center rounded-lg bg-gray-900 border border-gray-700 text-xs';
+      qtyGroup.className = 'inline-flex items-center rounded-xl bg-gray-950 border border-gray-800 text-xs';
 
       const minusBtn = document.createElement('button');
       minusBtn.type = 'button';
@@ -499,31 +586,46 @@
     const addressInput = document.getElementById('checkout-address');
     const notesInput = document.getElementById('checkout-notes');
 
-    const buyerName = sanitizeTextInput(nameInput ? nameInput.value : '', 80) || '-';
-    const buyerPhone = sanitizeTextInput(phoneInput ? phoneInput.value : '', 25) || '-';
-    const buyerAddress = sanitizeTextInput(addressInput ? addressInput.value : '', 220) || '-';
-    const buyerNotes = sanitizeTextInput(notesInput ? notesInput.value : '', 160) || 'Tidak ada catatan khusus';
+    const buyerName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : '-';
+    const buyerPhone = phoneInput && phoneInput.value.trim() ? phoneInput.value.trim() : '-';
+    const buyerAddress = addressInput && addressInput.value.trim() ? addressInput.value.trim() : '-';
+    const buyerNotes = notesInput && notesInput.value.trim() ? notesInput.value.trim() : 'Tidak ada catatan khusus';
 
-    let totalHarga = 0;
+    let subtotal = 0;
     let daftarItemText = '';
 
     cart.forEach((item, idx) => {
-      const subtotal = item.price * item.quantity;
-      totalHarga += subtotal;
-      daftarItemText += (idx + 1) + '. ' + item.name + ' (Ukuran: ' + item.size + ', Warna: ' + item.color + ') x' + item.quantity + ' = ' + formatRupiah(subtotal) + '\n';
+      const itemSub = item.price * item.quantity;
+      subtotal += itemSub;
+      daftarItemText += (idx + 1) + '. ' + item.name + ' (Ukuran: ' + item.size + ', Warna: ' + item.color + ') x' + item.quantity + ' = ' + formatRupiah(itemSub) + '\n';
     });
+
+    let discountAmount = 0;
+    let voucherText = '';
+    if (appliedVoucher) {
+      if (appliedVoucher.type === 'percent') {
+        discountAmount = Math.round(subtotal * (appliedVoucher.value / 100));
+      } else {
+        discountAmount = Math.min(appliedVoucher.value, subtotal);
+      }
+      voucherText = '*Voucher Promo:* ' + appliedVoucher.code + ' (- ' + formatRupiah(discountAmount) + ')\n';
+    }
+
+    const finalTotal = Math.max(0, subtotal - discountAmount);
 
     const pesan =
       'Halo Admin *OWEN SHOES*, saya ingin melakukan pemesanan sepatu:\n\n' +
       '*Rincian Pesanan:*\n' +
       daftarItemText + '\n' +
-      '*Total Pembayaran:* ' + formatRupiah(totalHarga) + '\n\n' +
+      '*Subtotal:* ' + formatRupiah(subtotal) + '\n' +
+      voucherText +
+      '*Total Pembayaran:* ' + formatRupiah(finalTotal) + '\n\n' +
       '*Data Pengiriman Pembeli:*\n' +
       '- Nama Penerima: ' + buyerName + '\n' +
       '- No. WhatsApp: ' + buyerPhone + '\n' +
       '- Alamat Lengkap: ' + buyerAddress + '\n' +
       '- Catatan Tambahan: ' + buyerNotes + '\n\n' +
-      'Mohon konfirmasi ketersediaan stok & nomor rekening pembayaran. Terima kasih!';
+      'Mohon konfirmasi ketersediaan stok & nomor rekening pembayaran resmi toko. Terima kasih!';
 
     const encodedPesan = encodeURIComponent(pesan);
     const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodedPesan;
@@ -534,19 +636,15 @@
   // --- FILTER & RENDER PRODUK KATALOG ---
   function filterProducts() {
     const query = currentSearchQuery.toLowerCase().trim();
+    const wishlist = getWishlist();
 
     const filtered = PRODUCTS.filter(product => {
-      // Kategori
       if (currentCategory !== 'all' && product.category !== currentCategory) {
         return false;
       }
-
-      // Tag Unggulan / Terbaru / Terlaris
       if (currentTag !== 'all' && product.tag !== currentTag) {
         return false;
       }
-
-      // Rentang Harga
       if (currentPriceRange === 'under-800' && product.discountPrice >= 800000) {
         return false;
       }
@@ -556,16 +654,12 @@
       if (currentPriceRange === 'above-1200' && product.discountPrice <= 1200000) {
         return false;
       }
-
-      // Pencarian Nama
       if (query && !product.name.toLowerCase().includes(query)) {
         return false;
       }
-
       return true;
     });
 
-    // Urutkan (Sorting)
     if (currentSort === 'price-low') {
       filtered.sort((a, b) => a.discountPrice - b.discountPrice);
     } else if (currentSort === 'price-high') {
@@ -574,16 +668,15 @@
       filtered.sort((a, b) => a.name.localeCompare(b.name));
     }
 
-    renderProductGrid(filtered);
+    renderProductGrid(filtered, wishlist);
   }
 
-  function renderProductGrid(products) {
+  function renderProductGrid(products, wishlist) {
     const grid = document.getElementById('product-grid');
     const emptyState = document.getElementById('empty-state');
     const countBadge = document.getElementById('product-count');
 
     if (!grid) return;
-
     if (countBadge) countBadge.textContent = String(products.length);
 
     while (grid.firstChild) {
@@ -598,27 +691,41 @@
     if (emptyState) emptyState.classList.add('hidden');
 
     products.forEach(product => {
-      const card = document.createElement('div');
-      card.className = 'product-card rounded-2xl bg-gray-800 border border-gray-700 overflow-hidden flex flex-col justify-between group';
+      const isWishlisted = wishlist.includes(product.id);
 
-      // Container Gambar
+      const card = document.createElement('div');
+      card.className = 'product-card rounded-3xl bg-gray-900 border border-gray-800 overflow-hidden flex flex-col justify-between group glass-panel';
+
+      // Wrapper Gambar
       const imageWrapper = document.createElement('div');
-      imageWrapper.className = 'relative overflow-hidden aspect-w-4 aspect-h-3 bg-gray-900 cursor-pointer';
-      imageWrapper.addEventListener('click', () => openProductModal(product));
+      imageWrapper.className = 'relative overflow-hidden aspect-w-4 aspect-h-3 bg-gray-950 cursor-pointer';
 
       const img = document.createElement('img');
       img.src = product.image;
       img.alt = product.name;
       img.loading = 'lazy';
-      img.className = 'w-full h-56 object-cover object-center group-hover:scale-105 transition-transform duration-300';
-      attachImageFallback(img);
+      img.className = 'w-full h-60 object-cover object-center group-hover:scale-105 transition-transform duration-500';
+      img.addEventListener('click', () => openProductModal(product));
       imageWrapper.appendChild(img);
 
       // Badge Tag (Terbaru, Terlaris, Unggulan)
       const badge = document.createElement('span');
-      badge.className = 'absolute top-3 left-3 px-3 py-1 rounded-full text-xxs font-black tracking-wider uppercase bg-brand-orange text-white shadow';
+      badge.className = 'absolute top-3 left-3 px-3 py-1 rounded-full text-xxs font-black tracking-wider uppercase bg-brand-orange text-white shadow-lg';
       badge.textContent = product.tag;
       imageWrapper.appendChild(badge);
+
+      // Wishlist Heart Icon Button
+      const heartBtn = document.createElement('button');
+      heartBtn.type = 'button';
+      heartBtn.className = 'wishlist-heart-btn absolute top-3 right-3 p-2 rounded-xl bg-gray-900/80 backdrop-blur shadow transition-transform hover:scale-110 focus:outline-none';
+      if (isWishlisted) heartBtn.classList.add('active');
+      heartBtn.setAttribute('title', isWishlisted ? 'Hapus dari Disukai' : 'Simpan ke Disukai');
+      heartBtn.innerHTML = '<svg class="w-4 h-4 ' + (isWishlisted ? 'text-red-500' : 'text-gray-300') + '" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+      heartBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleWishlist(product.id);
+      });
+      imageWrapper.appendChild(heartBtn);
 
       card.appendChild(imageWrapper);
 
@@ -647,7 +754,7 @@
 
       // Footer Card (Harga & Tombol)
       const lower = document.createElement('div');
-      lower.className = 'pt-4 mt-4 border-t border-gray-700 flex items-center justify-between';
+      lower.className = 'pt-4 mt-4 border-t border-gray-800 flex items-center justify-between';
 
       const priceBox = document.createElement('div');
       const origPrice = document.createElement('span');
@@ -664,19 +771,8 @@
 
       const actionBtn = document.createElement('button');
       actionBtn.type = 'button';
-      actionBtn.className = 'px-3.5 py-2 rounded-xl bg-gray-700 hover:bg-brand-orange text-white text-xs font-bold transition-colors focus:outline-none flex items-center space-x-1.5';
-      actionBtn.appendChild(
-        createSvgIcon(
-          [
-            'M15 12a3 3 0 11-6 0 3 3 0 016 0z',
-            'M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z'
-          ],
-          'w-4 h-4'
-        )
-      );
-      const actionLabel = document.createElement('span');
-      actionLabel.textContent = 'Detail';
-      actionBtn.appendChild(actionLabel);
+      actionBtn.className = 'px-4 py-2 rounded-xl bg-gray-800 hover:bg-brand-orange text-white text-xs font-bold transition-all focus:outline-none flex items-center space-x-1.5 shadow';
+      actionBtn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg><span>Detail</span>';
       actionBtn.addEventListener('click', () => openProductModal(product));
 
       lower.appendChild(actionBtn);
@@ -697,11 +793,8 @@
     const modal = document.getElementById('product-modal');
     if (!modal) return;
 
-    // Set Data Detail dengan textContent
-    const modalImg = document.getElementById('modal-image');
-    modalImg.src = product.image;
-    modalImg.alt = product.name;
-    attachImageFallback(modalImg);
+    document.getElementById('modal-image').src = product.image;
+    document.getElementById('modal-image').alt = product.name;
     document.getElementById('modal-badge').textContent = product.tag;
     document.getElementById('modal-category').textContent = product.category;
     document.getElementById('modal-title').textContent = product.name;
@@ -711,6 +804,18 @@
     document.getElementById('modal-stock').textContent = String(product.stock);
     document.getElementById('modal-qty-value').textContent = '1';
 
+    // Wishlist Button inside modal
+    const modalWishlistBtn = document.getElementById('modal-wishlist-toggle');
+    if (modalWishlistBtn) {
+      const wishlist = getWishlist();
+      const isWishlisted = wishlist.includes(product.id);
+      modalWishlistBtn.innerHTML = '<svg class="w-5 h-5 ' + (isWishlisted ? 'text-red-500' : 'text-gray-300') + '" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+      modalWishlistBtn.onclick = () => {
+        toggleWishlist(product.id);
+        openProductModal(product); // refresh heart state
+      };
+    }
+
     // Render Warna
     const colorsContainer = document.getElementById('modal-colors-container');
     while (colorsContainer.firstChild) {
@@ -719,7 +824,7 @@
     product.colors.forEach((col, idx) => {
       const colBtn = document.createElement('button');
       colBtn.type = 'button';
-      colBtn.className = 'color-option-btn px-3 py-1 rounded-lg text-xs font-medium border border-gray-700 bg-gray-800 text-gray-200 focus:outline-none';
+      colBtn.className = 'color-option-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-gray-800 bg-gray-900 text-gray-200 focus:outline-none';
       if (idx === 0) colBtn.classList.add('selected');
       colBtn.textContent = col;
       colBtn.addEventListener('click', () => {
@@ -731,31 +836,23 @@
       colorsContainer.appendChild(colBtn);
     });
 
-    // Render Ukuran (38 - 45)
+    // Render Ukuran
     const sizesContainer = document.getElementById('modal-sizes-container');
     while (sizesContainer.firstChild) {
       sizesContainer.removeChild(sizesContainer.firstChild);
     }
-    ALL_SIZES.forEach((sz) => {
-      const isAvailable = product.sizes.includes(sz);
+    product.sizes.forEach((sz, idx) => {
       const szBtn = document.createElement('button');
       szBtn.type = 'button';
-      szBtn.disabled = !isAvailable;
-      szBtn.className = isAvailable
-        ? 'size-option-btn py-1.5 rounded-lg text-xs font-semibold border border-gray-700 bg-gray-800 text-gray-200 focus:outline-none text-center'
-        : 'py-1.5 rounded-lg text-xs font-semibold border border-gray-800 bg-gray-900 text-gray-600 cursor-not-allowed line-through text-center';
-      if (isAvailable && sz === modalSelectedSize) szBtn.classList.add('selected');
+      szBtn.className = 'size-option-btn py-2 rounded-xl text-xs font-bold border border-gray-800 bg-gray-900 text-gray-200 focus:outline-none text-center';
+      if (idx === 0) szBtn.classList.add('selected');
       szBtn.textContent = String(sz);
-      if (isAvailable) {
-        szBtn.addEventListener('click', () => {
-          const allSzBtns = sizesContainer.querySelectorAll('.size-option-btn');
-          allSzBtns.forEach(b => b.classList.remove('selected'));
-          szBtn.classList.add('selected');
-          modalSelectedSize = sz;
-        });
-      } else {
-        szBtn.title = 'Stok ukuran ' + sz + ' habis';
-      }
+      szBtn.addEventListener('click', () => {
+        const allSzBtns = sizesContainer.querySelectorAll('.size-option-btn');
+        allSzBtns.forEach(b => b.classList.remove('selected'));
+        szBtn.classList.add('selected');
+        modalSelectedSize = sz;
+      });
       sizesContainer.appendChild(szBtn);
     });
 
@@ -778,7 +875,7 @@
     }, 200);
   }
 
-  // --- MODAL QUICK INSTANT WHATSAPP CHECKOUT ---
+  // --- MODAL INSTANT WHATSAPP CHECKOUT ---
   function instantWhatsAppFromModal() {
     if (!activeModalProduct) return;
     if (!modalSelectedSize) {
@@ -798,7 +895,7 @@
       '*Warna:* ' + modalSelectedColor + '\n' +
       '*Jumlah:* ' + modalSelectedQty + ' pasang\n' +
       '*Total Harga:* ' + formatRupiah(subtotal) + '\n\n' +
-      'Apakah stok ukuran ' + modalSelectedSize + ' masih tersedia? Terima kasih!';
+      'Apakah stok nomor ' + modalSelectedSize + ' masih tersedia? Terima kasih!';
 
     const encodedPesan = encodeURIComponent(pesan);
     const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodedPesan;
@@ -806,7 +903,7 @@
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   }
 
-  // --- BUKA & TUTUP CART DRAWER ---
+  // --- DRAWERS & MODALS HANDLERS ---
   function openCartDrawer() {
     const overlay = document.getElementById('cart-drawer-overlay');
     const drawer = document.getElementById('cart-drawer');
@@ -831,6 +928,83 @@
     }, 300);
   }
 
+  function openWishlistDrawer() {
+    const overlay = document.getElementById('wishlist-drawer-overlay');
+    const drawer = document.getElementById('wishlist-drawer');
+    if (!overlay || !drawer) return;
+
+    updateWishlistUI();
+    overlay.classList.remove('hidden');
+    setTimeout(() => {
+      drawer.classList.add('open');
+    }, 10);
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeWishlistDrawer() {
+    const overlay = document.getElementById('wishlist-drawer-overlay');
+    const drawer = document.getElementById('wishlist-drawer');
+    if (!overlay || !drawer) return;
+
+    drawer.classList.remove('open');
+    setTimeout(() => {
+      overlay.classList.add('hidden');
+      document.body.style.overflow = '';
+    }, 300);
+  }
+
+  function openSizeGuideModal() {
+    const modal = document.getElementById('size-guide-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    setTimeout(() => {
+      modal.classList.add('show', 'opacity-100');
+    }, 10);
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSizeGuideModal() {
+    const modal = document.getElementById('size-guide-modal');
+    if (!modal) return;
+    modal.classList.remove('opacity-100');
+    setTimeout(() => {
+      modal.classList.add('hidden');
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }, 200);
+  }
+
+  // --- HERO INTERACTIVE MODEL SWITCHER ---
+  function switchHeroShoe(shoeId) {
+    const shoe = PRODUCTS.find(p => p.id === shoeId);
+    if (!shoe) return;
+
+    const img = document.getElementById('hero-featured-image');
+    const title = document.getElementById('hero-shoe-title');
+    const desc = document.getElementById('hero-shoe-desc');
+    const origPrice = document.getElementById('hero-original-price');
+    const discPrice = document.getElementById('hero-discount-price');
+    const badgeTag = document.getElementById('hero-badge-tag');
+
+    if (img) img.src = shoe.image;
+    if (title) title.textContent = shoe.name;
+    if (desc) desc.textContent = shoe.description;
+    if (origPrice) origPrice.textContent = formatRupiah(shoe.originalPrice);
+    if (discPrice) discPrice.textContent = formatRupiah(shoe.discountPrice);
+    if (badgeTag) badgeTag.textContent = 'Koleksi ' + shoe.category;
+
+    const buttons = document.querySelectorAll('.hero-switcher-btn');
+    buttons.forEach(btn => {
+      if (btn.getAttribute('data-id') === shoeId) {
+        btn.classList.remove('border-transparent', 'opacity-70');
+        btn.classList.add('border-brand-orange', 'opacity-100');
+      } else {
+        btn.classList.add('border-transparent', 'opacity-70');
+        btn.classList.remove('border-brand-orange', 'opacity-100');
+      }
+    });
+  }
+
   // --- INISIALISASI EVENT LISTENERS ---
   function initEvents() {
     // Mobile Nav Toggle
@@ -846,7 +1020,55 @@
       });
     }
 
-    // Filter Kategori Cepat (Hero / Cards)
+    // Hero Switcher Buttons
+    const heroSwitcherBtns = document.querySelectorAll('.hero-switcher-btn');
+    heroSwitcherBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        if (id) switchHeroShoe(id);
+      });
+    });
+
+    // Size Guide Modals Triggers
+    const sizeGuideBtns = [
+      document.getElementById('nav-size-guide-btn'),
+      document.getElementById('hero-size-guide-btn'),
+      document.getElementById('mobile-size-guide-btn'),
+      document.getElementById('modal-size-guide-link'),
+      document.getElementById('footer-size-guide-btn')
+    ];
+    sizeGuideBtns.forEach(btn => {
+      if (btn) btn.addEventListener('click', openSizeGuideModal);
+    });
+
+    const sizeGuideClose = document.getElementById('size-guide-close-btn');
+    const sizeGuideConfirm = document.getElementById('size-guide-confirm-btn');
+    const sizeGuideModal = document.getElementById('size-guide-modal');
+
+    if (sizeGuideClose) sizeGuideClose.addEventListener('click', closeSizeGuideModal);
+    if (sizeGuideConfirm) sizeGuideConfirm.addEventListener('click', closeSizeGuideModal);
+    if (sizeGuideModal) {
+      sizeGuideModal.addEventListener('click', (e) => {
+        if (e.target === sizeGuideModal) closeSizeGuideModal();
+      });
+    }
+
+    // Wishlist Drawer Triggers
+    const openWishlistBtn = document.getElementById('open-wishlist-btn');
+    const closeWishlistBtn = document.getElementById('wishlist-drawer-close');
+    const wishlistOverlay = document.getElementById('wishlist-drawer-overlay');
+    const mobileDockWishlistBtn = document.getElementById('mobile-dock-wishlist-btn');
+
+    if (openWishlistBtn) openWishlistBtn.addEventListener('click', openWishlistDrawer);
+    if (mobileDockWishlistBtn) mobileDockWishlistBtn.addEventListener('click', openWishlistDrawer);
+    if (closeWishlistBtn) closeWishlistBtn.addEventListener('click', closeWishlistDrawer);
+    if (wishlistOverlay) {
+      wishlistOverlay.addEventListener('click', (e) => {
+        if (e.target === wishlistOverlay) closeWishlistDrawer();
+      });
+    }
+
+    // Category Cards Click Handlers
     const categoryCards = document.querySelectorAll('.category-card');
     categoryCards.forEach(card => {
       card.addEventListener('click', () => {
@@ -858,6 +1080,20 @@
           filterProducts();
           const target = document.getElementById('katalog');
           if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Quick Search Chips
+    const chips = document.querySelectorAll('.quick-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const kw = chip.getAttribute('data-keyword') || '';
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) {
+          searchInput.value = kw;
+          currentSearchQuery = kw;
+          filterProducts();
         }
       });
     });
@@ -876,15 +1112,15 @@
       });
     });
 
-    // Tab Filter (Semua, Unggulan, Terbaru, Terlaris)
+    // Tab Filter
     const tabBtns = document.querySelectorAll('.tab-btn');
     tabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         tabBtns.forEach(b => {
-          b.classList.remove('bg-brand-orange', 'text-white');
+          b.classList.remove('bg-brand-orange', 'text-white', 'shadow');
           b.classList.add('text-gray-300');
         });
-        btn.classList.add('bg-brand-orange', 'text-white');
+        btn.classList.add('bg-brand-orange', 'text-white', 'shadow');
         btn.classList.remove('text-gray-300');
 
         currentTag = btn.getAttribute('data-tag') || 'all';
@@ -928,7 +1164,7 @@
       });
     }
 
-    // Reset Filter Button
+    // Reset Filters
     const resetBtn = document.getElementById('reset-filter-btn');
     const emptyResetBtn = document.getElementById('empty-reset-btn');
     const resetAll = () => {
@@ -944,12 +1180,12 @@
       if (sortSelect) sortSelect.value = 'default';
 
       tabBtns.forEach(b => {
-        b.classList.remove('bg-brand-orange', 'text-white');
+        b.classList.remove('bg-brand-orange', 'text-white', 'shadow');
         b.classList.add('text-gray-300');
       });
       const allTab = document.getElementById('tab-all');
       if (allTab) {
-        allTab.classList.add('bg-brand-orange', 'text-white');
+        allTab.classList.add('bg-brand-orange', 'text-white', 'shadow');
         allTab.classList.remove('text-gray-300');
       }
 
@@ -994,7 +1230,7 @@
       });
     }
 
-    // Modal Add To Cart
+    // Modal Add Cart
     const modalAddCartBtn = document.getElementById('modal-add-cart-btn');
     if (modalAddCartBtn) {
       modalAddCartBtn.addEventListener('click', () => {
@@ -1018,13 +1254,30 @@
       modalInstantWABtn.addEventListener('click', instantWhatsAppFromModal);
     }
 
+    // Voucher Promo Apply Button
+    const voucherBtn = document.getElementById('voucher-apply-btn');
+    const voucherInput = document.getElementById('voucher-input');
+    if (voucherBtn && voucherInput) {
+      voucherBtn.addEventListener('click', () => {
+        applyVoucherCode(voucherInput.value);
+      });
+      voucherInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyVoucherCode(voucherInput.value);
+        }
+      });
+    }
+
     // Cart Drawer Open/Close
     const openCartBtn = document.getElementById('open-cart-btn');
     const closeCartBtn = document.getElementById('cart-drawer-close');
     const cartOverlay = document.getElementById('cart-drawer-overlay');
     const cartBrowseBtn = document.getElementById('cart-browse-btn');
+    const mobileDockCartBtn = document.getElementById('mobile-dock-cart-btn');
 
     if (openCartBtn) openCartBtn.addEventListener('click', openCartDrawer);
+    if (mobileDockCartBtn) mobileDockCartBtn.addEventListener('click', openCartDrawer);
     if (closeCartBtn) closeCartBtn.addEventListener('click', closeCartDrawer);
     if (cartBrowseBtn) {
       cartBrowseBtn.addEventListener('click', () => {
@@ -1039,7 +1292,7 @@
       });
     }
 
-    // Clear Cart Button
+    // Clear Cart
     const clearCartBtn = document.getElementById('clear-cart-btn');
     if (clearCartBtn) clearCartBtn.addEventListener('click', clearCart);
 
@@ -1052,6 +1305,8 @@
       if (e.key === 'Escape') {
         closeProductModal();
         closeCartDrawer();
+        closeWishlistDrawer();
+        closeSizeGuideModal();
       }
     });
   }
@@ -1061,5 +1316,6 @@
     initEvents();
     filterProducts();
     updateCartUI();
+    updateWishlistUI();
   });
 })();
