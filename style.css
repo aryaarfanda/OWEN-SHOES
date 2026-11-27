@@ -798,15 +798,15 @@ body {
   box-shadow: 0 2px 12px rgba(255,107,0,0.4);
 }
 
-/* Color buttons */
+/* Color buttons with photo thumbnail */
 .color-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: .4rem .875rem;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.05);
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .3rem .75rem .3rem .3rem;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
   border: 1px solid var(--brand-border);
   color: var(--text-secondary);
-  font-size: .72rem;
+  font-size: .74rem;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -814,13 +814,93 @@ body {
 }
 .color-btn:hover {
   border-color: var(--brand-orange);
-  color: var(--brand-orange);
+  color: #fff;
+  background: rgba(255,107,0,0.08);
 }
 .color-btn.selected {
-  background: var(--brand-orange);
-  border-color: transparent;
+  background: rgba(255,107,0,0.16);
+  border-color: var(--brand-orange);
   color: #fff;
+  box-shadow: 0 0 0 1px rgba(255,107,0,0.35);
 }
+.color-option-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.color-option-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.28);
+}
+.modal-color-badge {
+  position: absolute;
+  bottom: .75rem;
+  left: .75rem;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  background: rgba(17,17,17,0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #ffffff;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+.card-swatches {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .15rem 0;
+}
+.card-swatch-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.18);
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  padding: 0;
+}
+.card-swatch-dot:hover {
+  transform: scale(1.18);
+}
+.card-swatch-dot.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--brand-orange);
+  transform: scale(1.15);
+}
+.card-swatch-label {
+  font-size: .66rem;
+  color: var(--text-secondary);
+  margin-left: .25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Swatch Colors */
+.swatch-orange   { background: #FF6B00; }
+.swatch-grey     { background: #D1D5DB; }
+.swatch-red      { background: #DC2626; }
+.swatch-pink     { background: #F9A8D4; }
+.swatch-black    { background: #18181B; }
+.swatch-blue     { background: #2563EB; }
+.swatch-white    { background: #F9FAFB; }
+.swatch-tan      { background: #D97706; }
+.swatch-olive    { background: #4D5D3B; }
+.swatch-navy     { background: #1E3A8A; }
+.swatch-lime     { background: #84CC16; }
+.swatch-brown    { background: #92400E; }
+.swatch-espresso { background: #451A03; }
+.swatch-maroon   { background: #881337; }
+.swatch-multi    { background: linear-gradient(135deg, #F59E0B, #EC4899, #3B82F6); }
 
 /* ============================================================
    TOAST NOTIFICATIONS

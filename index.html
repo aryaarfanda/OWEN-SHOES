@@ -234,7 +234,7 @@
                           <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=200&q=70" alt="" class="w-full h-full object-cover">
                         </button>
                         <button type="button" class="hero-switcher-btn w-11 h-11 rounded-xl overflow-hidden border-2 border-transparent hover:border-brand-orange focus:outline-none transition-all opacity-60 hover:opacity-100" data-id="os-07" title="Oxford Royale Leather">
-                          <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=200&q=70" alt="" class="w-full h-full object-cover">
+                          <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=200&q=70" alt="" class="w-full h-full object-cover">
                         </button>
                         <button type="button" class="hero-switcher-btn w-11 h-11 rounded-xl overflow-hidden border-2 border-transparent hover:border-brand-orange focus:outline-none transition-all opacity-60 hover:opacity-100" data-id="os-06" title="Nomad Knit Slip-On">
                           <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=200&q=70" alt="" class="w-full h-full object-cover">
@@ -730,7 +730,8 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
         <!-- Image -->
         <div class="relative rounded-2xl overflow-hidden bg-gray-900 border border-gray-800">
-          <img id="modal-image" src="" alt="Detail Sepatu" class="w-full h-72 sm:h-80 object-cover object-center">
+          <img id="modal-image" src="" alt="Detail Sepatu" class="w-full h-72 sm:h-80 object-cover object-center hero-img-fade">
+          <span id="modal-image-color-badge" class="modal-color-badge"></span>
           <button id="modal-wishlist-toggle" type="button"
             class="btn-wishlist-overlay absolute top-3 right-3 p-2 rounded-xl text-gray-400 hover:text-red-500 transition-colors focus:outline-none">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -758,7 +759,9 @@
 
           <!-- Colors -->
           <div>
-            <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Varian Warna:</label>
+            <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">
+              Varian Warna: <span id="modal-selected-color" class="text-brand-orange normal-case font-semibold"></span>
+            </label>
             <div id="modal-colors-container" class="flex flex-wrap gap-2"></div>
           </div>
 

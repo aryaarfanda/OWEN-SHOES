@@ -20,7 +20,11 @@
       originalPrice: 1499000,
       discountPrice: 1199000,
       image: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=900&q=80',
-      colors: ['Hitam Neon', 'Abu Putih', 'Oranye Solar'],
+      variants: [
+        { color: 'Oranye Solar', swatch: 'swatch-orange', image: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Abu Putih', swatch: 'swatch-grey', image: 'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Merah Crimson', swatch: 'swatch-red', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80' }
+      ],
       sizes: [39, 40, 41, 42, 43, 44],
       stock: 14,
       description: 'Sepatu lari berperforma tinggi dengan bantalan responsif Air Foam dan sirkulasi udara optimal untuk kenyamanan jarak jauh.'
@@ -33,7 +37,12 @@
       originalPrice: 1250000,
       discountPrice: 999000,
       image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=900&q=80',
-      colors: ['Pastel White', 'Midnight Black'],
+      variants: [
+        { color: 'Pastel White', swatch: 'swatch-pink', image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Midnight Black', swatch: 'swatch-black', image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Royal Blue', swatch: 'swatch-blue', image: 'https://images.unsplash.com/photo-1597843994034-3bf3cc86ed10?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Pure White', swatch: 'swatch-white', image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=80' }
+      ],
       sizes: [38, 39, 40, 41, 42],
       stock: 8,
       description: 'Sneakers streetwear modern dengan material kulit sintetis premium dan siluet kontemporer untuk gaya harian trendi.'
@@ -46,7 +55,11 @@
       originalPrice: 899000,
       discountPrice: 749000,
       image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80',
-      colors: ['Camel Tan', 'Navy Mist', 'Triple Black'],
+      variants: [
+        { color: 'Camel Tan', swatch: 'swatch-tan', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Olive Charcoal', swatch: 'swatch-olive', image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Navy Mist', swatch: 'swatch-navy', image: 'https://images.unsplash.com/photo-1591311630200-ffa9120a540f?auto=format&fit=crop&w=900&q=80' }
+      ],
       sizes: [39, 40, 41, 42, 43],
       stock: 20,
       description: 'Sepatu kasual serbaguna dengan insole memori busa berdensitas ganda untuk mobilitas kerja dan nongkrong santai.'
@@ -59,7 +72,11 @@
       originalPrice: 1650000,
       discountPrice: 1349000,
       image: 'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=80',
-      colors: ['Volt Orange', 'Stealth Grey'],
+      variants: [
+        { color: 'Stealth Grey', swatch: 'swatch-grey', image: 'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Volt Lime', swatch: 'swatch-lime', image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Crimson Red', swatch: 'swatch-red', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80' }
+      ],
       sizes: [40, 41, 42, 43, 44, 45],
       stock: 11,
       description: 'Dirancang untuk latihan intensif dan maraton dengan pelat stabilitas torsional dan grip outsole karet karbon berdaya rekat tinggi.'
@@ -72,7 +89,11 @@
       originalPrice: 1100000,
       discountPrice: 880000,
       image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=900&q=80',
-      colors: ['Chalk White', 'Retro Forest'],
+      variants: [
+        { color: 'Rose Grey', swatch: 'swatch-pink', image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Black Orange', swatch: 'swatch-orange', image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Chalk White', swatch: 'swatch-white', image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=80' }
+      ],
       sizes: [38, 39, 40, 41, 42, 43],
       stock: 15,
       description: 'Siluet vintage 90-an dengan sentuhan modern. Aksen jahitan ganda yang tangguh dan sol anti-slip berdaya cengkeram optimal.'
@@ -85,7 +106,11 @@
       originalPrice: 799000,
       discountPrice: 649000,
       image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=900&q=80',
-      colors: ['Onyx Black', 'Heather Grey'],
+      variants: [
+        { color: 'Volt Neon', swatch: 'swatch-lime', image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Olive Charcoal', swatch: 'swatch-olive', image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Midnight Navy', swatch: 'swatch-navy', image: 'https://images.unsplash.com/photo-1591311630200-ffa9120a540f?auto=format&fit=crop&w=900&q=80' }
+      ],
       sizes: [38, 39, 40, 41, 42, 43],
       stock: 18,
       description: 'Kemudahan pemakaian tanpa tali dengan material rajut elastis bernapas. Ekstra ringan, fleksibel, dan serasa tanpa alas kaki.'
@@ -97,8 +122,11 @@
       tag: 'Terlaris',
       originalPrice: 1850000,
       discountPrice: 1499000,
-      image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=900&q=80',
-      colors: ['Burnished Brown', 'Deep Black'],
+      image: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=900&q=80',
+      variants: [
+        { color: 'Burnished Brown', swatch: 'swatch-brown', image: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Espresso Dark', swatch: 'swatch-espresso', image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=900&q=80' }
+      ],
       sizes: [39, 40, 41, 42, 43, 44],
       stock: 9,
       description: 'Sepatu formal pria berbahan kulit asli berkualitas tinggi dengan jahitan welted presisi untuk pertemuan bisnis maupun resepsi.'
@@ -111,7 +139,11 @@
       originalPrice: 950000,
       discountPrice: 799000,
       image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80',
-      colors: ['Mocha Brown', 'Midnight Blue'],
+      variants: [
+        { color: 'Maroon Classic', swatch: 'swatch-maroon', image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Carbon Black', swatch: 'swatch-black', image: 'https://images.unsplash.com/photo-1585968768456-22b0835adbba?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Clean White', swatch: 'swatch-white', image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=80' }
+      ],
       sizes: [39, 40, 41, 42, 43],
       stock: 12,
       description: 'Slip-on loafer elegan semi-formal dengan bantalan arch support empuk, ideal untuk gaya smart casual kantor maupun santai.'
@@ -123,8 +155,11 @@
       tag: 'Unggulan',
       originalPrice: 1700000,
       discountPrice: 1399000,
-      image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=900&q=80',
-      colors: ['Espresso Brown', 'Glossy Black'],
+      image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=900&q=80',
+      variants: [
+        { color: 'Espresso Brown', swatch: 'swatch-espresso', image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Cognac Tan', swatch: 'swatch-brown', image: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=900&q=80' }
+      ],
       sizes: [40, 41, 42, 43, 44],
       stock: 7,
       description: 'Sepatu derby klasik dengan pengerjaan tangan presisi. Menggunakan sol komposit tahan aus dan lapisan dalam ekstra lembut.'
@@ -137,7 +172,11 @@
       originalPrice: 850000,
       discountPrice: 699000,
       image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=80',
-      colors: ['Sand Dune', 'Carbon Black'],
+      variants: [
+        { color: 'Pure White', swatch: 'swatch-white', image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Multi Retro', swatch: 'swatch-multi', image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=900&q=80' },
+        { color: 'Camel Tan', swatch: 'swatch-tan', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80' }
+      ],
       sizes: [38, 39, 40, 41, 42],
       stock: 16,
       description: 'Sepatu kasual harian berbobot ekstra ringan dengan sol fleksibel berlekuk untuk langkah dinamis tanpa rasa lelah.'
@@ -174,6 +213,30 @@
 
   let cart     = loadCart();
   let wishlist = loadWishlist();
+
+  /* ============================================================
+     VARIANT IMAGE HELPERS
+  ============================================================ */
+  function getVariantImage(product, color) {
+    if (!product || !product.variants) return product ? product.image : '';
+    const v = product.variants.find(item => item.color === color);
+    return v ? v.image : product.image;
+  }
+
+  function swapImageFade(imgEl, newSrc, newAlt) {
+    if (!imgEl || !newSrc) return;
+    if (imgEl.src === newSrc) {
+      if (newAlt) imgEl.alt = newAlt;
+      return;
+    }
+    imgEl.classList.add('fading');
+    const done = () => imgEl.classList.remove('fading');
+    imgEl.onload = done;
+    imgEl.onerror = done;
+    imgEl.src = newSrc;
+    if (newAlt) imgEl.alt = newAlt;
+    if (imgEl.complete) done();
+  }
 
   /* ============================================================
      FORMAT HELPERS
@@ -272,15 +335,17 @@
       const card = document.createElement('div');
       card.className = 'product-card reveal';
       card.style.transitionDelay = (idx % 4 * 0.07) + 's';
+      const defaultVariant = (p.variants && p.variants[0]) ? p.variants[0] : { color: '', swatch: 'swatch-orange', image: p.image };
+      card.dataset.activeColor = defaultVariant.color;
 
       /* — image wrapper — */
       const imgWrap = document.createElement('div');
       imgWrap.className = 'product-img-wrap';
 
       const img = document.createElement('img');
-      img.className = 'product-img';
-      img.src = p.image;
-      img.alt = p.name;
+      img.className = 'product-img hero-img-fade';
+      img.src = defaultVariant.image;
+      img.alt = p.name + ' - ' + defaultVariant.color;
       img.loading = 'lazy';
       img.decoding = 'async';
 
@@ -343,6 +408,31 @@
       name.className = 'product-name';
       name.textContent = p.name;
 
+      /* color swatches row on card */
+      const swatchRow = document.createElement('div');
+      swatchRow.className = 'card-swatches';
+      const swatchLabel = document.createElement('span');
+      swatchLabel.className = 'card-swatch-label';
+      swatchLabel.textContent = defaultVariant.color;
+
+      (p.variants || []).forEach((v, vIdx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'card-swatch-dot ' + v.swatch + (vIdx === 0 ? ' active' : '');
+        dot.title = v.color;
+        dot.setAttribute('aria-label', 'Pilih warna ' + v.color);
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          card.dataset.activeColor = v.color;
+          swatchRow.querySelectorAll('.card-swatch-dot').forEach(d => d.classList.remove('active'));
+          dot.classList.add('active');
+          swatchLabel.textContent = v.color;
+          swapImageFade(img, v.image, p.name + ' - ' + v.color);
+        });
+        swatchRow.appendChild(dot);
+      });
+      swatchRow.appendChild(swatchLabel);
+
       /* price row */
       const priceRow = document.createElement('div');
       priceRow.className = 'card-price-row';
@@ -383,6 +473,7 @@
 
       body.appendChild(topRow);
       body.appendChild(name);
+      body.appendChild(swatchRow);
       body.appendChild(priceRow);
       body.appendChild(addBtn);
 
@@ -404,7 +495,7 @@
         const card = e.target.closest('.product-card');
         if (!card) return;
         const btn = card.querySelector('[data-id]');
-        if (btn) openProductModal(btn.getAttribute('data-id'));
+        if (btn) openProductModal(btn.getAttribute('data-id'), card.dataset.activeColor);
       });
     });
     document.querySelectorAll('.card-wishlist-btn').forEach(btn => {
@@ -416,8 +507,9 @@
     document.querySelectorAll('.card-add-btn').forEach(btn => {
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
+        const card = btn.closest('.product-card');
         const pid = btn.getAttribute('data-id');
-        openProductModal(pid);
+        openProductModal(pid, card ? card.dataset.activeColor : null);
       });
     });
   }
@@ -425,19 +517,27 @@
   /* ============================================================
      PRODUCT MODAL
   ============================================================ */
-  function openProductModal(id) {
+  function openProductModal(id, preselectedColor) {
     const p = PRODUCTS.find(x => x.id === id);
     if (!p) return;
+    const variants = p.variants || [];
+    const initialVariant = (preselectedColor && variants.find(v => v.color === preselectedColor)) || variants[0] || { color: '', swatch: 'swatch-orange', image: p.image };
+
     modalProductId = id;
     modalQty = 1;
     selectedSize  = null;
-    selectedColor = p.colors[0] || null;
+    selectedColor = initialVariant.color;
 
     const modal = document.getElementById('product-modal');
     if (!modal) return;
 
-    document.getElementById('modal-image').src = p.image;
-    document.getElementById('modal-image').alt = p.name;
+    const modalImg = document.getElementById('modal-image');
+    const colorBadge = document.getElementById('modal-image-color-badge');
+    const selectedColorEl = document.getElementById('modal-selected-color');
+    modalImg.src = initialVariant.image;
+    modalImg.alt = p.name + ' - ' + initialVariant.color;
+    if (colorBadge) colorBadge.textContent = initialVariant.color;
+    if (selectedColorEl) selectedColorEl.textContent = initialVariant.color;
 
     const badgeEl = document.getElementById('modal-badge');
     badgeEl.className = getBadgeClass(p.tag);
@@ -455,18 +555,36 @@
     const mwBtn = document.getElementById('modal-wishlist-toggle');
     if (mwBtn) mwBtn.classList.toggle('wishlist-active-heart', wishlist.includes(id));
 
-    /* Colors */
+    /* Colors with preview thumbnails */
     const colsCont = document.getElementById('modal-colors-container');
     while (colsCont.firstChild) colsCont.removeChild(colsCont.firstChild);
-    p.colors.forEach((c, i) => {
+    variants.forEach(v => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'color-btn' + (i === 0 ? ' selected' : '');
-      btn.textContent = c;
+      btn.className = 'color-btn' + (v.color === selectedColor ? ' selected' : '');
+
+      const thumb = document.createElement('img');
+      thumb.src = v.image;
+      thumb.alt = v.color;
+      thumb.className = 'color-option-thumb';
+
+      const dot = document.createElement('span');
+      dot.className = 'color-option-dot ' + v.swatch;
+
+      const label = document.createElement('span');
+      label.textContent = v.color;
+
+      btn.appendChild(thumb);
+      btn.appendChild(dot);
+      btn.appendChild(label);
+
       btn.addEventListener('click', function () {
-        selectedColor = c;
+        selectedColor = v.color;
         colsCont.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
+        swapImageFade(modalImg, v.image, p.name + ' - ' + v.color);
+        if (colorBadge) colorBadge.textContent = v.color;
+        if (selectedColorEl) selectedColorEl.textContent = v.color;
       });
       colsCont.appendChild(btn);
     });
@@ -511,12 +629,13 @@
     if (!size) { showToast('Pilih ukuran terlebih dahulu', 'error'); return; }
     if (!color) { showToast('Pilih warna terlebih dahulu', 'error'); return; }
 
+    const variantImage = getVariantImage(p, color);
     const key = id + '_' + size + '_' + color;
     const existing = cart.find(i => i.key === key);
     if (existing) {
       existing.qty += qty;
     } else {
-      cart.push({ key, id, name: p.name, image: p.image, price: p.discountPrice, size, color, qty });
+      cart.push({ key, id, name: p.name, image: variantImage, price: p.discountPrice, size, color, qty });
     }
     saveCart(cart);
     updateCartBadge();
@@ -1065,7 +1184,8 @@
       msg += '━━━━━━━━━━━━━━━━━━━━\n';
       msg += '*' + p.name + '*\n';
       msg += '• Ukuran : ' + selectedSize + '\n';
-      msg += '• Warna  : ' + (selectedColor || p.colors[0]) + '\n';
+      const fallbackColor = (p.variants && p.variants[0]) ? p.variants[0].color : '';
+      msg += '• Warna  : ' + (selectedColor || fallbackColor) + '\n';
       msg += '• Jumlah : ' + modalQty + ' pasang\n';
       msg += '• Harga  : ' + fmtRp(p.discountPrice * modalQty) + '\n';
       msg += '━━━━━━━━━━━━━━━━━━━━\n';
